@@ -17,7 +17,7 @@
 
 ### Required
 
-* GCC
+**GCC**
 
     $ sudo yum groupinstall 'Development Tools'
     $ gcc --version
@@ -27,7 +27,7 @@
     warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
 
-* Java ([installation on centos](http://www.if-not-true-then-false.com/2010/install-sun-oracle-java-jdk-jre-7-on-fedora-centos-red-hat-rhel/))
+**Java** ([installation on centos](http://www.if-not-true-then-false.com/2010/install-sun-oracle-java-jdk-jre-7-on-fedora-centos-red-hat-rhel/))
 
     $ cd /opt/MMI-ORR/Downloads
     $ # get the file from oracle (jdk-7u21-linux-x64.rpm)
@@ -51,11 +51,11 @@
     
 
 
-* Apache HTTP server (devel)
+**Apache HTTP server** (devel)
 
     $ sudo yum install httpd-devel.x86_64
 
-* Apache Tomcat
+**Apache Tomcat**
 
     $ wget "http://apache.mirrors.tds.net/tomcat/tomcat-7/v7.0.40/bin/apache-tomcat-7.0.40.tar.gz"
     $ cd /opt/
@@ -64,14 +64,14 @@
     $ sudo chown -R tomcat:tomcat /opt/tomcat/
 
 
-* subversion:
+**Subversion**
 
     $ sudo yum install subversion
     $ svn --version
     svn, version 1.6.11 (r934486)
        compiled Apr 11 2013, 16:13:51
 
-* Apache Ant:
+**Apache Ant**
 
     $ wget "http://mirror.cogentco.com/pub/apache//ant/binaries/apache-ant-1.9.0-bin.tar.gz"
     $ cd /opt/
@@ -83,7 +83,7 @@
 * w3m -- `sudo yum install w3m`
 
 
-## Apache and Tomcat
+## Apache and Tomcat configs
 
 ### Building mod_jk
 
@@ -140,7 +140,7 @@
 
 ### Tomcat init
 
-* Created /etc/init.d/tomcat (copied/adapted from previous host's /etc/init.d/apache) and then:
+Created /etc/init.d/tomcat (copied/adapted from previous host's /etc/init.d/apache) and then:
 
     $ sudo /sbin/chkconfig --add tomcat
     $ sudo /sbin/chkconfig --level 345 tomcat on
@@ -230,3 +230,16 @@ First start:
 The [AGWebView](http://franz.com/agraph/agwebview/index.lhtml) interface **will be* at http://mmisw.tamucc.edu:10035.  (Need to open that port).
 
 
+# TODOs
+
+Many todos still, but worth mentioning:
+* Open ports: 80, 443, 10035
+
+
+
+# Log
+
+2013-05-20
+- Installed GCC, Java, Apache HTTP server, Tomcat, Ant, w3m
+- Configure Apache and Tomcat
+- Installed AllegroGraph server
