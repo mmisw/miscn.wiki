@@ -76,6 +76,21 @@
     $ wget "http://mirror.cogentco.com/pub/apache//ant/binaries/apache-ant-1.9.0-bin.tar.gz"
     $ cd /opt/
     $ sudo tar zxf ~-/apache-ant-1.9.0-bin.tar.gz
+    $ vi ~/.bash_profile  # to set ANT_HOME
+
+
+**Google Web Toolkit (GWT)**
+
+The ORR Portal GWT application, currently requiring a 1.5.x version:
+
+```shell
+cd /opt/MMI-ORR/Downloads/
+wget http://google-web-toolkit.googlecode.com/files/gwt-linux-1.5.2.tar.bz2
+bunzip2 gwt-linux-1.5.2.tar.bz2
+cd /opt/
+sudo tar xf /opt/MMI-ORR/Downloads/gwt-linux-1.5.2.tar
+```
+GWT gets installed in `/opt/gwt-linux-1.5.2`
 
 
 ### Not required (but useful)
@@ -230,6 +245,283 @@ First start:
 The [AGWebView](http://franz.com/agraph/agwebview/index.lhtml) interface **will be* at http://mmisw.tamucc.edu:10035.  (Need to open that port).
 
 
+## MySQL
+
+(there was a mysql installation, but apparently incomplete)
+
+```shell
+$ sudo yum install mysql-server mysql php-mysql
+$ mysql --version
+mysql  Ver 14.14 Distrib 5.1.69, for redhat-linux-gnu (x86_64) using readline 5.1
+$ sudo /sbin/chkconfig --levels 235 mysqld on
+$ sudo /sbin/chkconfig --list  mysqld
+mysqld         	0:off	1:off	2:on	3:on	4:off	5:on	6:off
+$ sudo /sbin/service mysqld  start
+Initializing MySQL database:  Installing MySQL system tables...
+OK
+...
+                                                           [  OK  ]
+Starting mysqld:                                           [  OK  ]
+
+$ /usr/bin/mysql_secure_installation
+...
+Set root password? [Y/n] 
+New password: 
+Re-enter new password: 
+Password updated successfully!
+...
+Remove anonymous users? [Y/n] 
+ ... Success!
+...
+Disallow root login remotely? [Y/n] 
+ ... Success!
+...
+Remove test database and access to it? [Y/n] n
+ ... skipping.
+Reload privilege tables now? [Y/n] 
+ ... Success!
+...
+All done!  If you've completed all of the above steps, your MySQL
+installation should now be secure.
+```
+
+## BioPortal
+
+Code checkout
+```shell
+$ cd /opt/MMI-ORR
+$ mkdir -p code/bioportal
+$ cd code/bioportal
+$ svn checkout --username anonymous https://bmir-gforge.stanford.edu/svn/bioportal_core/tags/1005
+# enter a blank password
+```
+
+### Creation of dbs and users
+
+```shell
+$ mysql -u root -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 5.1.69 Source distribution
+
+Copyright (c) 2000, 2013, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database bioportal;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> create database bioportal_protege;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> create database bioportal_lexgrid;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> create user bioportal_user;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> create user bp_lexgrid_user;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> create user bp_protege_user;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> grant all on *.* to 'bioportal_user'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> grant all on *.* to 'bp_lexgrid_user'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> grant all on *.* to 'bp_protege_user'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> Bye
+```
+
+## Import database dumps from previous hosting
+
+**TODO**
+
+## Import ontology files
+
+**TODO**
+
+## BioPortal build
+
+```shell
+$ cd /opt/MMI-ORR/code/bioportal/1005/
+```
+
+Before building BioPortal, edit and adjust `WebRoot/WEB-INF/resources/xslt/ontology_light.xsl` to add the line `<xsl:copy-of select="urn" />` between the corresponding lines for "id" and "displayLabel":
+
+```xml
+<xsl:copy-of select="id" />
+<xsl:copy-of select="urn" />
+<xsl:copy-of select="displayLabel"/>
+```
+Then, continuing with the BioPortal instructions:
+
+```shell
+$ cp build.properties.sample build.properties
+$ vi build.properties
+```
+The properties updated in build.properties are (using 'root' as the username for the moment).
+
+```properties
+bioportal.resource.path=/opt/MMI-ORR/workspace/bioportal/resources
+appserver.home=/opt/tomcat
+appserver.lib=${appserver.home}/lib     # note: original has .../common/lib
+bioportal.jdbc.username=root
+bioportal.jdbc.password=xxxx
+protege.jdbc.username=root
+protege.jdbc.password=xxxx
+lexgrid.db.user=root
+lexgrid.db.password=xxxx
+```
+
+Then:
+
+```shell
+$ mkdir -p /opt/MMI-ORR/workspace/bioportal/resources
+$ sudo chown -R `whoami` /opt/MMI-ORR/workspace/bioportal  # to temporarily facilitate the build
+$ ant clean
+$ ant createwar
+$ sudo ant deploywar
+$ ls -l /opt/tomcat/webapps/bioportal.war
+-rw-r--r--. 1 root root 49577775 May 20 22:35 /opt/tomcat/webapps/bioportal.war
+```
+
+### Bioportal deployment test
+
+**TODO**  Once the DB dumps from the previous hosting are imported, the following can be tested.
+
+Locally:
+```shell
+$ w3m -dump http://localhost:8080/bioportal/rest/users | head
+<?xml version="1.0" encoding="UTF-8"?>
+<success>
+  <accessedResource>/bioportal/rest/users</accessedResource>
+  <accessDate>2012-01-06 12:49:43.51 PST</accessDate>
+  <data>
+    <list>
+      <user>
+        <id>1000</id>
+        <username>user111</username>
+        <email>email111@email.com</email>
+```
+Remotely: http://mmisw.org/bioportal/rest/ontologies
+
+
+## MMISW Ont service
+
+Using latest code from trunk:
+```shell
+$ cd /opt/MMI-ORR/code/
+$ svn checkout http://mmisw.googlecode.com/svn/trunk/org.mmisw.ont
+...Checked out revision 1416.
+$ cd org.mmisw.ont
+$ cp sample.build.properties build.properties
+$ vi build.properties
+```
+
+The adjusted properties are:
+```properties
+appserver.home=/opt/tomcat
+appserver.host=http://mmisw.tamucc.edu     # NOTE: while we get to the cutover
+ 
+aquaportal.rest.url=http://localhost/bioportal/rest
+aquaportal.resource.directory = /opt/MMI-ORR/workspace/bioportal/resources
+aquaportal.voc2rdf.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/voc2rdf/
+aquaportal.jdbc.username=root
+aquaportal.jdbc.password=xxxx
+ 
+portal.service.url=http://mmisw.tamucc.edu/orr
+ont.internal.dir = /opt/MMI-ORR/workspace/mmiregistry/internal
+ 
+agraph.version = 4.11
+agraph.host = http://localhost
+agraph.port = 10035
+agraph.ts.dir = /opt/MMI-ORR/workspace/mmiregistry/agraph/ts
+agraph.ts.name = mmiorr
+agraph.username = super
+agraph.password = xxx
+```
+
+Some of the mentioned working directories need to exist :
+```shell
+$ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/agraph/ts
+$ sudo mkdir -p /opt/MMI-ORR/workspace/bioportal/resources
+$ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/preuploads/voc2rdf
+$ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/internal
+```
+
+We're ready to build Ont, but the following is needed so the MySQL JDBC driver is found at runtime: I copied the driver library directly to Tomcat's lib/ directory and restarted tomcat. I used the library coming with BioPortal (mysql-connector-java-5.1.6-bin.jar):
+
+```shell
+$ sudo cp -pi /opt/MMI-ORR/code/bioportal/1005/WebRoot/WEB-INF/lib/mysql-connector-java-5.1.6-bin.jar /opt/tomcat/lib/
+```
+
+Now build and deploy ont.war:
+
+```shell
+$ ant war
+$ sudo chown -R tomcat:tomcat /opt/MMI-ORR/workspace/mmiregistry
+$ sudo cp  _generated/ont.war /opt/tomcat/webapps/
+$ tail -f /opt/tomcat/logs/catalina.out
+2013-05-20 22:58:59,484 INFO  [org.mmisw.ont.OntServlet] - MMI Ontology and Term URI Resolver. Version 2.0.39.beta (201305202256): initializing
+2013-05-20 22:58:59,486 DEBUG [org.mmisw.ont.OntConfig] - aquaportal.rest.url = http://localhost:8080/bioportal/rest
+2013-05-20 22:58:59,487 DEBUG [org.mmisw.ont.OntConfig] - aquaportal.uploads.directory = /opt/MMI-ORR/workspace/bioportal/resources/uploads
+2013-05-20 22:58:59,487 DEBUG [org.mmisw.ont.OntConfig] - aquaportal.datasource = java:comp/env/jdbc/BioPortalDataSource
+2013-05-20 22:58:59,487 DEBUG [org.mmisw.ont.OntConfig] - aquaportal.voc2rdf.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/voc2rdf/
+2013-05-20 22:58:59,487 DEBUG [org.mmisw.ont.OntConfig] - appserver.host = http://mmisw.tamucc.edu
+2013-05-20 22:58:59,487 DEBUG [org.mmisw.ont.OntConfig] - ont.service.url = http://mmisw.tamucc.edu/ont
+2013-05-20 22:58:59,487 DEBUG [org.mmisw.ont.OntConfig] - portal.service.url = http://mmisw.tamucc.edu/orr
+2013-05-20 22:58:59,487 DEBUG [org.mmisw.ont.OntConfig] - virtuoso.host = null
+2013-05-20 22:58:59,487 DEBUG [org.mmisw.ont.OntConfig] - virtuoso.username = null
+2013-05-20 22:58:59,487 DEBUG [org.mmisw.ont.OntConfig] - virtuoso.password = *****
+2013-05-20 22:58:59,488 DEBUG [org.mmisw.ont.OntConfig] - jena.tdb.dir = null
+2013-05-20 22:58:59,488 DEBUG [org.mmisw.ont.OntConfig] - jena.tdb.assembler = null
+2013-05-20 22:58:59,488 DEBUG [org.mmisw.ont.OntConfig] - agraph.version = 4.11
+2013-05-20 22:58:59,488 DEBUG [org.mmisw.ont.OntConfig] - agraph.host = http://localhost
+2013-05-20 22:58:59,488 DEBUG [org.mmisw.ont.OntConfig] - agraph.port = 10035
+2013-05-20 22:58:59,489 DEBUG [org.mmisw.ont.OntConfig] - agraph.ts.dir = /opt/MMI-ORR/workspace/mmiregistry/agraph/ts
+2013-05-20 22:58:59,489 DEBUG [org.mmisw.ont.OntConfig] - agraph.ts.name = mmiorr
+2013-05-20 22:58:59,489 DEBUG [org.mmisw.ont.OntConfig] - agraph.username = super
+2013-05-20 22:58:59,489 DEBUG [org.mmisw.ont.OntConfig] - agraph.password = *****
+2013-05-20 22:58:59,489 DEBUG [org.mmisw.ont.OntConfig] - ont.internal.dir = /opt/MMI-ORR/workspace/mmiregistry/internal
+2013-05-20 22:58:59,489 DEBUG [org.mmisw.ont.OntConfig] - ga.uanumber = null
+2013-05-20 22:58:59,489 DEBUG [org.mmisw.ont.OntConfig] - ga.domainName = null
+2013-05-20 22:58:59,490 DEBUG [org.mmisw.ont.OntConfig] - ga.dir = null
+2013-05-20 22:58:59,490 INFO  [org.mmisw.ont.db.Db] - init called.
+2013-05-20 22:58:59,505 DEBUG [org.mmisw.ont.triplestore.allegro4.Ag4TripleStore] - Ag4TripleStore instance created.
+2013-05-20 22:58:59,505 INFO  [org.mmisw.ont.triplestore.allegro4.Ag4TripleStore] - init called.
+2013-05-20 22:58:59,507 INFO  [org.mmisw.ont.triplestore.allegro4.Ag4TripleStore] - Credentials set to: host='localhost'; port=10035; username='super'; password=***
+2013-05-20 22:58:59,508 INFO  [org.mmisw.ont.triplestore.allegro4.Ag4TripleStore] - Connecting to triple store...
+2013-05-20 22:59:00,072 INFO  [org.mmisw.ont.triplestore.allegro4.Ag4TripleStore] - CONNECTION OPEN
+2013-05-20 22:59:00,110 INFO  [org.mmisw.ont.triplestore.allegro4.Ag4TripleStore] - AllegroGraph Server version = 4.11
+2013-05-20 22:59:00,126 INFO  [org.mmisw.ont.triplestore.allegro4.Ag4TripleStore] -  Index flavors = [i, gospi, gposi, gspoi, ospgi, posgi, spogi]
+2013-05-20 22:59:00,140 INFO  [org.mmisw.ont.triplestore.allegro4.Ag4TripleStore] -  #triples = 0
+2013-05-20 22:59:00,140 INFO  [org.mmisw.ont.triplestore.allegro4.Ag4TripleStore] - CONNECTION CLOSED
+2013-05-20 22:59:00,140 INFO  [org.mmisw.ont.triplestore.allegro4.Ag4TripleStore] - init complete.
+2013-05-20 22:59:00,140 INFO  [org.mmisw.ont.admin.AdminDispatcher] - init called.
+2013-05-20 22:59:00,140 INFO  [org.mmisw.ont.admin.AdminDispatcher] - internalDir: /opt/MMI-ORR/workspace/mmiregistry/internal
+2013-05-20 22:59:00,140 INFO  [org.mmisw.ont.admin.AdminDispatcher] - graphsFile: /opt/MMI-ORR/workspace/mmiregistry/internal/graphs.rdf
+2013-05-20 22:59:00,320 INFO  [org.mmisw.ont.admin.AdminDispatcher] - /opt/MMI-ORR/workspace/mmiregistry/internal/graphs.rdf: model created.
+2013-05-20 22:59:00,320 INFO  [org.mmisw.ont.util.Analytics] - Analytics.init: property ga.uanumber not provided
+2013-05-20 22:59:00,320 INFO  [org.mmisw.ont.OntServlet] - MMI Ontology and Term URI Resolver. Version 2.0.39.beta (201305202256): init complete.
+```
+
+Basic test: Open http://localhost:8080/ont  --> OK
+
+**TOTO**: remote access and proxy: http://mmisw.tamucc.edu/ont
+
+
+
 # TODOs
 
 Many todos still, but worth mentioning:
@@ -240,6 +532,5 @@ Many todos still, but worth mentioning:
 # Log
 
 2013-05-20
-- Installed GCC, Java, Apache HTTP server, Tomcat, Ant, w3m
-- Configure Apache and Tomcat
-- Installed AllegroGraph server
+- Installed GCC, Java, Apache HTTP server, Tomcat, Ant, w3m, AllegroGraph, GWT, MySQL, BioPortal, MMISW Ont
+- Configured Apache and Tomcat
