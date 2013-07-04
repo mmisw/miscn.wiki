@@ -443,6 +443,7 @@ appserver.host=http://mmisw.tamucc.edu     # NOTE: while we get to the cutover
 aquaportal.rest.url=http://localhost/bioportal/rest
 aquaportal.resource.directory = /opt/MMI-ORR/workspace/bioportal/resources
 aquaportal.voc2rdf.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/voc2rdf/
+aquaportal.jdbc.url=jdbc:mysql://localhost:3306/bioportal
 aquaportal.jdbc.username=root
 aquaportal.jdbc.password=xxxx
  
