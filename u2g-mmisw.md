@@ -349,13 +349,6 @@ Query OK, 0 rows affected (0.00 sec)
 mysql> Bye
 ```
 
-## Import database dumps from previous hosting
-
-**TODO**
-
-## Import ontology files
-
-**TODO**
 
 ## BioPortal build
 
@@ -421,6 +414,61 @@ $ w3m -dump http://localhost:8080/bioportal/rest/users | head
         <email>email111@email.com</email>
 ```
 Remotely: http://mmisw.org/bioportal/rest/ontologies
+
+
+## Import database dumps and ontology files from previous hosting
+
+### Create database dumps
+
+```shell
+$ mkdir /opt/MMI-ORR/migration_to_tamu_cc
+$ cd /opt/MMI-ORR/migration_to_tamu_cc/
+$ PW=xxxx for db in bioportal bioportal_lexgrid bioportal_protege; do
+    echo "$db" \
+    mysqldump --user=root --password=$PW --protocol=tcp --add-drop-table $db > $db.sql \
+  done
+$ tar zcf dbdumps.tgz *.sql
+```
+
+### Zip ontology files
+
+```shell
+$ cd /opt/MMI-ORR/workspace/bioportal/resources/
+$ tar zcf /opt/MMI-ORR/migration_to_tamu_cc/bioportal_resources_uploads-2013-07-04.tgz uploads/
+```
+
+### Transfer files to sftp space 
+
+```shell
+$ sftp crueda@poseidon.tamucc.edu
+sftp> put bioportal_resources_uploads-2013-07-04.tgz
+sftp> put dbdumps.tgz
+```
+
+### Transfer files from sftp space to new hosting
+
+```shell
+$ mkdir /opt/MMI-ORR/data_from_ucsd
+$ cd /opt/MMI-ORR/data_from_ucsd/
+$ sftp crueda@poseidon.tamucc.edu
+sftp> get bioportal_resources_uploads-2013-07-04.tgz
+sftp> get dbdumps.tgz
+
+$ tar zxf dbdumps.tgz
+$ mysql -u root -p bioportal < bioportal.sql
+$ mysql -u root -p bioportal_lexgrid < bioportal_lexgrid.sql
+$ mysql -u root -p bioportal_protege < bioportal_protege.sql
+
+$ w3m "http://localhost:8080/ont?listall"   # => Looks good
+```
+
+
+### Import files
+
+$ cd /opt/MMI-ORR/workspace/bioportal/resources/
+$ tar zxf /opt/MMI-ORR/data_from_ucsd/bioportal_resources_uploads-2013-07-04.tgz
+$ sudo chown -R tomcat:tomcat /opt/MMI-ORR/workspace
+
 
 
 ## MMISW Ont service
@@ -539,7 +587,8 @@ Many todos still, but worth mentioning:
 # Log
 
 2013-07-04
-- AllegroGraph init
+- AllegroGraph init set up
+- Db dumps and ontology files transferred and imported
 
 2013-05-20
 - Installed GCC, Java, Apache HTTP server, Tomcat, Ant, w3m, AllegroGraph, GWT, MySQL, BioPortal, MMISW Ont
