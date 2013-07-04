@@ -244,6 +244,12 @@ First start:
 
 The [AGWebView](http://franz.com/agraph/agwebview/index.lhtml) interface **will be* at http://mmisw.tamucc.edu:10035.  (Need to open that port).
 
+### AllegroGraph init
+
+    $ sudo /sbin/chkconfig --add agraph
+    $ sudo /sbin/chkconfig --level 345 agraph on
+    $ sudo /sbin/chkconfig --list agraph
+    agraph         	0:off	1:off	2:off	3:on	4:on	5:on	6:off
 
 ## MySQL
 
@@ -518,7 +524,7 @@ $ tail -f /opt/tomcat/logs/catalina.out
 
 Basic test: Open http://localhost:8080/ont  --> OK
 
-**TOTO**: remote access and proxy: http://mmisw.tamucc.edu/ont
+**TODO**: remote access and proxy: http://mmisw.tamucc.edu/ont
 
 
 
@@ -530,6 +536,9 @@ Many todos still, but worth mentioning:
 
 
 # Log
+
+2013-07-04
+- AllegroGraph init
 
 2013-05-20
 - Installed GCC, Java, Apache HTTP server, Tomcat, Ant, w3m, AllegroGraph, GWT, MySQL, BioPortal, MMISW Ont
