@@ -413,7 +413,7 @@ $ w3m -dump http://localhost:8080/bioportal/rest/users | head
         <username>user111</username>
         <email>email111@email.com</email>
 ```
-Remotely: http://mmisw.org/bioportal/rest/ontologies
+Remotely: http://mmisw.tamucc.edu/bioportal/rest/ontologies
 
 
 ## Import database dumps and ontology files from previous hosting
@@ -576,11 +576,50 @@ Basic test: Open http://localhost:8080/ont  --> OK
 **TODO**: remote access and proxy: http://mmisw.tamucc.edu/ont
 
 
+## ORR Portal
+
+Using latest code from trunk:
+```shell
+$ cd /opt/MMI-ORR/code/
+$ svn checkout http://mmisw.googlecode.com/svn/trunk/org.mmisw.orrportal
+$ cd org.mmisw.orrportal
+$ cp sample.build.properties build.properties
+$ vi build.properties
+```
+
+Adjusted properties:
+```properties
+GWT_HOME = /opt/gwt-linux-1.5.2
+appserver.home = /opt/tomcat
+appserver.host = http://mmisw.tamucc.edu
+ont.service.url = http://localhost:8080/ont
+ontbrowser.service.url = -
+orrportal.pre.uploads.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/
+orrportal.voc2rdf.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/voc2rdf/
+orrportal.preview.dir = /opt/MMI-ORR/workspace/mmiregistry/previews/
+orrportal.resource.dir = /opt/MMI-ORR/workspace/mmiregistry/resources/
+mail.usr = mmi.mmiorr@gmail.com
+mail.pw = xxxx
+ga.uanumber = UA-16970585-1
+```
+
+```shell
+$ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/previews
+$ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/resources
+$ sudo chown -R tomcat /opt/MMI-ORR/workspace
+$ ant war
+$ sudo cp _generated/orr.war /opt/tomcat/webapps/
+```
+orr.log and catalina.out show that the installation went OK.
+
+
+
+
 
 # TODOs
 
-Many todos still, but worth mentioning:
 * Open ports: 80, 443, 10035
+* configure triple store (via graphical interface on port 10035) 
 
 
 
