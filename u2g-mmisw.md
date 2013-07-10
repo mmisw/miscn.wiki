@@ -603,9 +603,36 @@ $ tail -f /opt/tomcat/logs/catalina.out
 2013-05-20 22:59:00,320 INFO  [org.mmisw.ont.OntServlet] - MMI Ontology and Term URI Resolver. Version 2.0.39.beta (201305202256): init complete.
 ```
 
-Basic test: Open http://localhost:8080/ont  --> OK
+Basic tests OK: 
+* Open http://localhost:8080/ont 
+* http://mmisw.tamucc.edu/ont
 
-**TODO**: remote access and proxy: http://mmisw.tamucc.edu/ont
+
+### Other preparations
+Enabled workaround described at http://marinemetadata.org/mmiorrdeplmtech/log/log20110523a to avoid mysql connection problem:
+
+Crontab:
+```
+0-59/5 * * * *  /home/cruedavelasquez/bin/orr_heartbeat.sh
+```
+
+`orr_heartbeat.sh`:
+```
+# bioportal/rest/users:
+TIME=`date`
+CODE=`curl -s -w '%{http_code}' 'http://localhost/bioportal/rest/users' -o  /tmp/orr_bioportal_users.xml`
+if [ "200" != "$CODE" ]; then
+        echo "$TIME: error requesting bioportal/rest/users, code=$CODE";
+fi
+ 
+# ont?listall:
+TIME=`date`
+CODE=`curl -s -w '%{http_code}' 'http://localhost/ont?listall' -o  /tmp/orr_ont_listall.csv`
+if [ "200" != "$CODE" ]; then
+        echo "$TIME: error requesting ont?listall, code=$CODE";
+fi
+```
+
 
 
 ## ORR Portal
