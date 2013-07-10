@@ -624,7 +624,7 @@ Adjusted properties:
 GWT_HOME = /opt/gwt-linux-1.5.2
 appserver.home = /opt/tomcat
 appserver.host = http://mmisw.tamucc.edu
-ont.service.url = http://localhost:8080/ont
+ont.service.url = http://mmisw.tamucc.edu/ont
 ontbrowser.service.url = -
 orrportal.pre.uploads.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/
 orrportal.voc2rdf.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/voc2rdf/
