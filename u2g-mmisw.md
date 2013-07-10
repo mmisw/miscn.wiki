@@ -129,6 +129,8 @@ GWT gets installed in `/opt/gwt-linux-1.5.2`
             JKMount /examples/* mmi
     </IfModule>
 
+(and others to enable the mmi worker and configure a number of mappings)
+
 ### Create `Create /etc/httpd/conf/workers.properties`
 
     # MMISW
