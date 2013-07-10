@@ -675,14 +675,22 @@ orr.log and catalina.out show that the installation went OK.
 
 
 
-# TODOs
+# TODO
 
-* Open ports: 80, 443, 10035
-* configure triple store (via graphical interface on port 10035) 
+- resolve issue of not connecting to smtp.gmail.com @ 465 for sending email
+- final transfer of DB and ontology files
+- cut over
 
 
 
 # Log
+
+2013-07-10
+- ports open: 80, 443, 1003
+- workaround for mysql connection problem
+- configure AG anonymous user (via graphical interface on port 10035) 
+- various tests; most functionality in place now (all with `mmisw.tamucc.edu` for now)
+- note: permissions fixed: .../workspace/agraph should be given `agraph` as owner
 
 2013-07-04
 - AllegroGraph init set up
