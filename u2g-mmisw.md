@@ -246,12 +246,33 @@ First start:
 
 The `mmiorr` repository was already created because of previous runs of the Ont service (ie. web interface no need to create the repo).
 
-To allow anonymous users to do queries against the created 'mmiorr' repository:
-* Log in as the 'super' user at http://mmisw.org:10035/repositories/mmiorr#users
-* click [add user], create 'anonymous', no password, and click OK.
+```shell
+$ sudo ls -lrth /opt/MMI-ORR/workspace/agraph/rootcatalog/mmiorr/
+total 522M
+-rw-r-----. 1 agraph agraph  524 May 20 22:57 parameters.dat
+-rw-r-----. 1 agraph agraph    4 May 20 22:57 version
+-rw-r-----. 1 agraph agraph   36 May 20 22:57 uuid
+-rw-r-----. 1 agraph agraph 4.0G May 20 22:57 deleted
+-rw-r-----. 1 agraph agraph 4.0M May 20 22:57 sstab-large-strings
+-rw-r-----. 1 agraph agraph 256M May 20 22:57 freelog-307619580
+-rw-r-----. 1 agraph agraph 1.5M May 20 22:57 sstab-chunk
+-rw-r-----. 1 agraph agraph 4.0M May 20 22:57 sstab-strings
+-rw-------. 1 agraph agraph 1.8K May 20 22:57 metadata.2
+-rw-r-----. 1 agraph agraph 256M May 27 23:04 tlog-82e85810-d347-acf4-42fe-001dd8b71c56-0
+-rw-------. 1 agraph agraph   13 May 27 23:04 ckpt
+-rw-r-----. 1 agraph agraph   65 May 27 23:04 tlmgr
+-rw-r-----. 1 agraph agraph   23 Jul  4 12:32 instance-info
+-rw-r-----. 1 agraph agraph  330 Jul  4 12:32 storage
+-rw-------. 1 agraph agraph 1.8K Jul  4 12:32 metadata.0
+-rw-r-----. 1 agraph agraph    3 Jul  4 12:32 fti-state
+```
+
+To allow anonymous users to do queries against the `mmiorr` repository:
+* Log in as the 'super' user at http://mmisw.tamucc.edu:10035/repositories/mmiorr#users
+* click `[add user]`, create 'anonymous', no password, and click OK.
 * Edit the created 'anonymous' user
 * grant 'read' on catalog '/' repository 'mmiorr'
-* click [ok]
+* click `[ok]`
 
 ### AllegroGraph init
 
