@@ -242,7 +242,16 @@ First start:
     Server started normally: Running with free license of 5,000,000 triples; no-expiration.
     Starting AllegroGraph:                                     [  OK  ]
 
-The [AGWebView](http://franz.com/agraph/agwebview/index.lhtml) interface **will be* at http://mmisw.tamucc.edu:10035.  (Need to open that port).
+[AGWebView](http://franz.com/agraph/agwebview/index.lhtml) interface at http://mmisw.tamucc.edu:10035
+
+The `mmiorr` repository was already created because of previous runs of the Ont service (ie. web interface no need to create the repo).
+
+To allow anonymous users to do queries against the created 'mmiorr' repository:
+* Log in as the 'super' user at http://mmisw.org:10035/repositories/mmiorr#users
+* click [add user], create 'anonymous', no password, and click OK.
+* Edit the created 'anonymous' user
+* grant 'read' on catalog '/' repository 'mmiorr'
+* click [ok]
 
 ### AllegroGraph init
 
