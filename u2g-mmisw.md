@@ -472,6 +472,7 @@ $ tar zcf /opt/MMI-ORR/migration_to_tamu_cc/bioportal_resources_uploads-2013-07-
 ### Transfer files to sftp space 
 
 ```shell
+$ cd /opt/MMI-ORR/migration_to_tamu_cc/
 $ sftp crueda@poseidon.tamucc.edu
 sftp> put bioportal_resources_uploads-2013-07-04.tgz
 sftp> put dbdumps.tgz
@@ -497,10 +498,11 @@ $ w3m "http://localhost:8080/ont?listall"   # => Looks good
 
 ### Import files
 
+```shell
 $ cd /opt/MMI-ORR/workspace/bioportal/resources/
 $ tar zxf /opt/MMI-ORR/data_from_ucsd/bioportal_resources_uploads-2013-07-04.tgz
 $ sudo chown -R tomcat:tomcat /opt/MMI-ORR/workspace
-
+```
 
 
 ## MMISW Ont service
@@ -685,8 +687,13 @@ orr.log and catalina.out show that the installation went OK.
 
 # Log
 
+2013-09-02
+- adjustments on tamu's instance toward upcoming cutover (basically, use `mmisw.org` in Ont's and OrrPortal's `build.properties` files). General tests ok (including password reset).
+- update of database and ontology files as of Sep/2/13 @ ~ 4pm pacific.
+- tamu's instance is ready for the cut-over with only a database/file update to be done on Friday Sept/6 onve the cutover is started.
+
 2013-07-10
-- ports open: 80, 443, 1003
+- ports open: 80, 443, 10035
 - workaround for mysql connection problem
 - configure AG anonymous user (via graphical interface on port 10035) 
 - various tests; most functionality in place now (all with `mmisw.tamucc.edu` for now)
