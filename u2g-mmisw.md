@@ -459,14 +459,14 @@ $ PW=xxxx for db in bioportal bioportal_lexgrid bioportal_protege; do
     echo "$db" \
     mysqldump --user=root --password=$PW --protocol=tcp --add-drop-table $db > $db.sql \
   done
-$ tar zcf dbdumps.tgz *.sql
+$ tar zcf dbdumps-2013-09-06-11.30am.tgz *.sql
 ```
 
 ### Zip ontology files
 
 ```shell
 $ cd /opt/MMI-ORR/workspace/bioportal/resources/
-$ tar zcf /opt/MMI-ORR/migration_to_tamu_cc/bioportal_resources_uploads-2013-07-04.tgz uploads/
+$ tar zcf /opt/MMI-ORR/migration_to_tamu_cc/bioportal_resources_uploads-2013-09-06-11.30am.tgz uploads/
 ```
 
 ### Transfer files to sftp space 
@@ -474,8 +474,8 @@ $ tar zcf /opt/MMI-ORR/migration_to_tamu_cc/bioportal_resources_uploads-2013-07-
 ```shell
 $ cd /opt/MMI-ORR/migration_to_tamu_cc/
 $ sftp crueda@poseidon.tamucc.edu
-sftp> put bioportal_resources_uploads-2013-07-04.tgz
-sftp> put dbdumps.tgz
+sftp> put bioportal_resources_uploads-2013-09-06-11.30am.tgz
+sftp> put dbdumps-2013-09-06-11.30am.tgz
 ```
 
 ### Transfer files from sftp space to new hosting
@@ -484,10 +484,10 @@ sftp> put dbdumps.tgz
 $ mkdir /opt/MMI-ORR/data_from_ucsd
 $ cd /opt/MMI-ORR/data_from_ucsd/
 $ sftp crueda@poseidon.tamucc.edu
-sftp> get bioportal_resources_uploads-2013-07-04.tgz
-sftp> get dbdumps.tgz
+sftp> get bioportal_resources_uploads-2013-09-06-11.30am.tgz
+sftp> get dbdumps-2013-09-06-11.30am.tgz
 
-$ tar zxf dbdumps.tgz
+$ tar zxf dbdumps-2013-09-06-11.30am.tgz
 $ mysql -u root -p bioportal < bioportal.sql
 $ mysql -u root -p bioportal_lexgrid < bioportal_lexgrid.sql
 $ mysql -u root -p bioportal_protege < bioportal_protege.sql
@@ -500,7 +500,7 @@ $ w3m "http://localhost:8080/ont?listall"   # => Looks good
 
 ```shell
 $ cd /opt/MMI-ORR/workspace/bioportal/resources/
-$ tar zxf /opt/MMI-ORR/data_from_ucsd/bioportal_resources_uploads-2013-07-04.tgz
+$ tar zxf /opt/MMI-ORR/data_from_ucsd/bioportal_resources_uploads-2013-09-06-11.30am.tgz
 $ sudo chown -R tomcat:tomcat /opt/MMI-ORR/workspace
 ```
 
@@ -686,6 +686,9 @@ orr.log and catalina.out show that the installation went OK.
 
 
 # Log
+
+2013-09-06
+- Final transfer of DB and ontology files (~11:30am pacific)
 
 2013-09-02
 - adjustments on tamu's instance toward upcoming cutover (basically, use `mmisw.org` in Ont's and OrrPortal's `build.properties` files). General tests ok (including password reset).
