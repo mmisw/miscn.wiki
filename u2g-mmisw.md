@@ -504,6 +504,9 @@ $ tar zxf /opt/MMI-ORR/data_from_ucsd/bioportal_resources_uploads-2013-09-06-11.
 $ sudo chown -R tomcat:tomcat /opt/MMI-ORR/workspace
 ```
 
+### Repopulate triple store.
+
+Use the internal command provided by the Ont service (see below) to repopulate the triple store.
 
 ## MMISW Ont service
 
@@ -689,6 +692,8 @@ orr.log and catalina.out show that the installation went OK.
 
 2013-09-06
 - Final transfer of DB and ontology files (~11:30am pacific)
+- Repopulated triple store
+- cutover in progress
 
 2013-09-02
 - adjustments on tamu's instance toward upcoming cutover (basically, use `mmisw.org` in Ont's and OrrPortal's `build.properties` files). General tests ok (including password reset).
