@@ -690,6 +690,13 @@ orr.log and catalina.out show that the installation went OK.
 
 # Log
 
+2013-09-12
+- ProxyPass for http://mmisw.org/sparql was not working. Fixed:
+```
+# setsebool -P httpd_can_network_connect 1
+```
+See http://wiki.apache.org/httpd/13PermissionDenied
+
 2013-09-06
 - Final transfer of DB and ontology files (~11:30am pacific)
 - Repopulated triple store
