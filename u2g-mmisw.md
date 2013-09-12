@@ -429,7 +429,7 @@ $ ls -l /opt/tomcat/webapps/bioportal.war
 
 ### Bioportal deployment test
 
-**TODO**  Once the DB dumps from the previous hosting are imported, the following can be tested.
+Once the DB dumps from the previous hosting are imported, the following can be tested.
 
 Locally:
 ```shell
@@ -675,17 +675,6 @@ $ ant war
 $ sudo cp _generated/orr.war /opt/tomcat/webapps/
 ```
 orr.log and catalina.out show that the installation went OK.
-
-
-
-
-
-# TODO
-
-- resolve issue of not connecting to smtp.gmail.com @ 465 for sending email
-- final transfer of DB and ontology files
-- cut over
-
 
 
 # Log
