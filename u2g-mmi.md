@@ -1,4 +1,3 @@
-
 ## Basic installations
 
 Basically following https://www.digitalocean.com/community/articles/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-6 except for httpd, which was already installed.
@@ -13,6 +12,10 @@ $ sudo service httpd restart
 $ w3m http://localhost/info.php
 ```
 NOTE: seems like port 80 is not open to the world yet.
+
+```shell
+$ sudo yum install mailman   # --> 2.1.12-18.el6
+```
 
 ## Start-up programs
 
