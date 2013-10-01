@@ -57,6 +57,8 @@ $ tar zcf mmi-drupal-site-2013-09-30.tgz mmi
 
 $ sftp crueda@poseidon.tamucc.edu
 sftp> put mmi-drupal-site-2013-09-30.tgz
+sftp> ls -l
+-rw-r--r--    1 1053     1018     3442997329 Oct  1 03:23 mmi-drupal-site-2013-09-30.tgz
 ```
 
 On new host:
@@ -95,7 +97,12 @@ $ l -h drupal_mmi.dump-2013-09-30.sql
 $ gzip drupal_mmi.dump-2013-09-30.sql
 ...
 
-# TODO transfer to tamucc
+$ sftp crueda@poseidon.tamucc.edu
+sftp> put drupal_mmi.dump-2013-09-30.sql.gz
+sftp> ls -l
+-rw-r--r--    1 1053     1018     415893754 Oct  1 03:25 drupal_mmi.dump-2013-09-30.sql.gz
+-rw-r--r--    1 1053     1018     3442997329 Oct  1 03:23 mmi-drupal-site-2013-09-30.tgz
+
 ```
 
 On new host:
