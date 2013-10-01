@@ -52,10 +52,11 @@ $ du -sh *
 4.3G	svnrepos
 
 $ mkdir to_tamucc
-$ tar zcf to_tamucc/mmi-drupal-site-2013-09-30.tgz mmi
+$ cd to_tamucc
+$ tar zcf mmi-drupal-site-2013-09-30.tgz mmi
 
 $ sftp crueda@poseidon.tamucc.edu
-sftp> put to_tamucc/mmi-drupal-site-2013-09-30.tgz
+sftp> put mmi-drupal-site-2013-09-30.tgz
 ```
 
 On new host:
@@ -88,7 +89,13 @@ mysql> GRANT ALL PRIVILEGES ON *.* TO 'drupal_mmi'@'localhost';
 Query OK, 0 rows affected (0.01 sec)
 
 $ mysqldump -u root -p drupal_mmi > drupal_mmi.dump-2013-09-30.sql
-# it's now working ...
+# this took a lot of time and the dump seems to have gotten much bigger than before(?)
+$ l -h drupal_mmi.dump-2013-09-30.sql
+-rw-r--r-- 1 carueda 1068 24G Sep 30 20:03 drupal_mmi.dump-2013-09-30.sql
+$ gzip drupal_mmi.dump-2013-09-30.sql
+...
+
+# TODO transfer to tamucc
 ```
 
 On new host:
@@ -97,9 +104,8 @@ On new host:
 # Log
 
 2013-09-30
-- drupal site tarball created  
+- drupal site tarball created and transferred to tamucc ("sftp tamucc" connection was failing initially)
 - mysql db (``drupal_mmi``) dump created
-- Note: sftp'ing tamucc is failing to connect
 
 2013-09-22
 - reviewed server status at new hosting and did basic installations
