@@ -681,6 +681,7 @@ orr.log and catalina.out show that the installation went OK.
 
 2013-09-30
 - Transferred some other stuff from previous host to new host under `~/mmisw_prev_host_other_stuff/`. This includes various configs (httpd, tomcat), and some files from my home dir, including the dropbox stuff (dropbox still to be enabled on new host).
+- Enabled cron jobs to create hourly and daily db dumps (under `/opt/MMI-ORR/workspace/db-backups/`).
 
 2013-09-12
 - ProxyPass for http://mmisw.org/sparql was not working. Fixed:
