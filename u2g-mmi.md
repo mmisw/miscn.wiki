@@ -41,8 +41,65 @@ mysqld         	0:off	1:off	2:on	3:on	4:off	5:on	6:off
 /var/lib/marinemetadata/
 ```
 
+## Drupal contents
+
+On previous host:
+```
+$ cd /var/lib/marinemetadata/
+$ du -sh *
+33G	from_mbari
+3.6G	mmi
+4.3G	svnrepos
+
+$ mkdir to_tamucc
+$ tar zcf to_tamucc/mmi-drupal-site-2013-09-30.tgz mmi
+
+$ sftp crueda@poseidon.tamucc.edu
+sftp> put to_tamucc/mmi-drupal-site-2013-09-30.tgz
+```
+
+On new host:
+**TODO**
+```
+$ cd /var/lib/marinemetadata/
+$ mkdir from_ucsd
+$ cd from_ucsd && sftp crueda@poseidon.tamucc.edu
+sftp> get mmi-drupal-site-2013-09-30.tgz
+$ tar zxf from_ucsd/mmi-drupal-site-2013-09-30.tgz
+$ du -sh *
+??
+```
+
+
+## Database
+
+on previous host:
+```
+$ mysqldump -u root -p drupal_mmi > drupal_mmi.dump-2013-09-30.sql
+Enter password:
+mysqldump: Got error: 1449: The user specified as a definer ('drupal_mmi'@'localhost') does not exist when using LOCK TABLES
+-bash-3.2$ mysql -u root -p
+Enter password:
+Server version: 5.5.17 MySQL Community Server (GPL)
+mysql> create user 'drupal_mmi'@'localhost' identified by 'xxxxxx';
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'drupal_mmi'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+$ mysqldump -u root -p drupal_mmi > drupal_mmi.dump-2013-09-30.sql
+# it's now working ...
+```
+
+On new host:
+**TODO**: import db
 
 # Log
+
+2013-09-30
+- drupal site tarball created  
+- mysql db (``drupal_mmi``) dump created
+- Note: sftp'ing tamucc is failing to connect
 
 2013-09-22
 - reviewed server status at new hosting and did basic installations
