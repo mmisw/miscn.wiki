@@ -95,7 +95,6 @@ $ mysqldump -u root -p drupal_mmi > drupal_mmi.dump-2013-09-30.sql
 $ l -h drupal_mmi.dump-2013-09-30.sql
 -rw-r--r-- 1 carueda 1068 24G Sep 30 20:03 drupal_mmi.dump-2013-09-30.sql
 $ gzip drupal_mmi.dump-2013-09-30.sql
-...
 
 $ sftp crueda@poseidon.tamucc.edu
 sftp> put drupal_mmi.dump-2013-09-30.sql.gz
@@ -111,8 +110,8 @@ On new host:
 # Log
 
 2013-09-30
-- drupal site tarball created and transferred to tamucc ("sftp tamucc" connection was failing initially)
-- mysql db (``drupal_mmi``) dump created
+- drupal site tarball created and transferred to tamucc's ftp server ("sftp tamucc" connection was failing initially)
+- mysql db (``drupal_mmi``) dump created and transferred to tamucc's ftp server.
 
 2013-09-22
 - reviewed server status at new hosting and did basic installations
