@@ -132,15 +132,37 @@ sftp> ls -l
 -rw-r--r--    1 crueda   MMI-sftp-users 3442997329 Oct  1 03:23 mmi-drupal-site-2013-09-30.tgz
 $ gunzip drupal_mmi.dump-2013-09-30.sql.gz
 
+$ mysqlshow -u root -p
++--------------------+
+|     Databases      |
++--------------------+
+| information_schema |
+| mysql              |
++--------------------+
 $ mysql -u root -p
 mysql> create database drupal_mmi;
 Query OK, 1 row affected (0.01 sec)
 
 $ mysql -u root -p drupal_mmi < drupal_mmi.dump-2013-09-30.sql
+# took 2-3hrs
 
+mysql> SELECT table_schema "DB Name",
+    -> Round(Sum(data_length + index_length) / 1024 / 1024, 1) "DB Size in MB"
+    -> FROM   information_schema.tables
+    -> GROUP  BY table_schema;
++--------------------+---------------+
+| DB Name            | DB Size in MB |
++--------------------+---------------+
+| drupal_mmi         |       22016.8 |
+| information_schema |           0.0 |
+| mysql              |           0.6 |
++--------------------+---------------+
+3 rows in set, 1 warning (0.51 sec)
 ```
 
-**TODO** Set cronjob to run drupal's cron.php 
+**TODO** Test the site once ports 80/443 are open to the world.
+
+**TODO** Set cronjob to run drupal's cron.php once the final site/db transfer is complete:
 ```
 10,25,40,55 * * * * curl -kO https://marinemetadata.org/cron.php >/dev/null 2>/dev/null
 ```
@@ -149,6 +171,7 @@ $ mysql -u root -p drupal_mmi < drupal_mmi.dump-2013-09-30.sql
 
 2013-10-02
 - import drupal site and db
+- (ports 80/443 not yet open)
 
 2013-09-30
 - drupal site tarball created and transferred to tamucc's ftp server ("sftp tamucc" connection was failing initially)
