@@ -160,6 +160,31 @@ mysql> SELECT table_schema "DB Name",
 3 rows in set, 1 warning (0.51 sec)
 ```
 
+## `httpd.conf`
+
+Set httpd configuration to dispatch the drupal site at `/var/lib/marinemetadata/mmi`
+(see `httpd.conf` there for details.)
+
+## Initial tests
+
+Using `links` while ports are open to the world.
+
+```
+$ links http://localhost
+```
+
+Getting errors:
+
+```
+$ tail -f /var/log/httpd/marinemeatadata_error_log.1380758400
+...
+PHP Notice:  Undefined offset: 8192 in /var/lib/marinemetadata/mmi/includes/common.inc on line 601
+...
+```
+
+Since the images are identical, perhaps the PHP v 5.3.3 on new host is more strict than v.5.1.6 (on old host)?
+
+
 **TODO** Test the site once ports 80/443 are open to the world.
 
 **TODO** Set cronjob to run drupal's cron.php once the final site/db transfer is complete:
@@ -171,7 +196,7 @@ mysql> SELECT table_schema "DB Name",
 
 2013-10-02
 - import drupal site and db
-- (ports 80/443 not yet open)
+- php errors
 
 2013-09-30
 - drupal site tarball created and transferred to tamucc's ftp server ("sftp tamucc" connection was failing initially)
