@@ -107,7 +107,6 @@ Enter password:
 Server version: 5.5.17 MySQL Community Server (GPL)
 mysql> create user 'drupal_mmi'@'localhost' identified by 'xxxxxx';
 Query OK, 0 rows affected (0.04 sec)
-
 mysql> GRANT ALL PRIVILEGES ON *.* TO 'drupal_mmi'@'localhost';
 Query OK, 0 rows affected (0.01 sec)
 
@@ -116,19 +115,40 @@ $ mysqldump -u root -p drupal_mmi > drupal_mmi.dump-2013-09-30.sql
 $ l -h drupal_mmi.dump-2013-09-30.sql
 -rw-r--r-- 1 carueda 1068 24G Sep 30 20:03 drupal_mmi.dump-2013-09-30.sql
 $ gzip drupal_mmi.dump-2013-09-30.sql
-
 $ sftp crueda@poseidon.tamucc.edu
 sftp> put drupal_mmi.dump-2013-09-30.sql.gz
 sftp> ls -l
 -rw-r--r--    1 1053     1018     415893754 Oct  1 03:25 drupal_mmi.dump-2013-09-30.sql.gz
 -rw-r--r--    1 1053     1018     3442997329 Oct  1 03:23 mmi-drupal-site-2013-09-30.tgz
-
 ```
 
 On new host:
-**TODO**: import db
+```
+$ cd /var/lib/marinemetadata/from_ucsd/
+$ sftp crueda@poseidon.tamucc.edu
+sftp> get drupal_mmi.dump-2013-09-30.sql.gz
+sftp> ls -l
+-rw-r--r--    1 crueda   MMI-sftp-users 415893754 Oct  1 03:25 drupal_mmi.dump-2013-09-30.sql.gz
+-rw-r--r--    1 crueda   MMI-sftp-users 3442997329 Oct  1 03:23 mmi-drupal-site-2013-09-30.tgz
+$ gunzip drupal_mmi.dump-2013-09-30.sql.gz
+
+$ mysql -u root -p
+mysql> create database drupal_mmi;
+Query OK, 1 row affected (0.01 sec)
+
+$ mysql -u root -p drupal_mmi < drupal_mmi.dump-2013-09-30.sql
+
+```
+
+**TODO** Set cronjob to run drupal's cron.php 
+```
+10,25,40,55 * * * * curl -kO https://marinemetadata.org/cron.php >/dev/null 2>/dev/null
+```
 
 # Log
+
+2013-10-02
+- import drupal site and db
 
 2013-09-30
 - drupal site tarball created and transferred to tamucc's ftp server ("sftp tamucc" connection was failing initially)
