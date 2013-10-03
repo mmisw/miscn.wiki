@@ -62,7 +62,6 @@ sftp> ls -l
 ```
 
 On new host:
-**TODO**
 ```
 $ cd /var/lib/marinemetadata/
 $ mkdir from_ucsd
@@ -70,9 +69,31 @@ $ cd from_ucsd && sftp crueda@poseidon.tamucc.edu
 sftp> get mmi-drupal-site-2013-09-30.tgz
 $ tar zxf from_ucsd/mmi-drupal-site-2013-09-30.tgz
 $ du -sh *
-??
+3.6G	from_ucsd
+3.6G	mmi
+
+$ df -h
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/vg_internal-lv_root
+                      142G  9.5G  125G   8% /
+tmpfs                 2.9G     0  2.9G   0% /dev/shm
+/dev/sda1             485M   63M  397M  14% /boot
 ```
 
+Fix file ownership/permissions:
+
+The following according to http://drupal.org/node/244924, except that we are not allowing file uploads through the site:
+```
+$ cd /var/lib/marinemetadata/mmi/
+$ sudo chgrp -R apache .
+$ sudo find . -type d -exec chmod u=rwx,g=rx,o= {} \;
+$ sudo find . -type f -exec chmod u=rw,g=r,o= {} \;
+```
+
+Adjust settings
+```
+$ vi sites/default/settings.php   # to adjust $db_url = 'mysql://uuuu:pppp@localhost/drupal_mmi';
+```
 
 ## Database
 
