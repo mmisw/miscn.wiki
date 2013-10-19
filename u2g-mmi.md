@@ -41,7 +41,7 @@ Starting mysqld:                                           [  OK  ]
 
 
 $ sudo /usr/bin/mysql_secure_installation
-[sudo] password for cruedavelasquez:
+[sudo] password for wwwww:
 
 
 
@@ -123,9 +123,9 @@ Filesystem            Size  Used Avail Use% Mounted on
                       138G  2.6G  129G   2% /
 ```
 
-## Drupal contents
+## Drupal contents and database on previous host
 
-On previous host:
+### Drupal site contents:
 ```
 $ cd /var/lib/marinemetadata/
 $ du -sh *
@@ -137,52 +137,13 @@ $ mkdir to_tamucc
 $ cd to_tamucc
 $ tar zcf mmi-drupal-site-2013-09-30.tgz mmi
 
-$ sftp crueda@poseidon.tamucc.edu
+$ sftp uuuu@poseidon.tamucc.edu
 sftp> put mmi-drupal-site-2013-09-30.tgz
 sftp> ls -l
 -rw-r--r--    1 1053     1018     3442997329 Oct  1 03:23 mmi-drupal-site-2013-09-30.tgz
 ```
 
-On new host:
-```
-$ cd /var/lib/marinemetadata/
-$ mkdir from_ucsd
-$ cd from_ucsd && sftp crueda@poseidon.tamucc.edu
-sftp> ls -l
--rw-r--r--    1 crueda   MMI-sftp-users 415893754 Oct  1 03:25 drupal_mmi.dump-2013-09-30.sql.gz
--rw-r--r--    1 crueda   MMI-sftp-users 3442997329 Oct  1 03:23 mmi-drupal-site-2013-09-30.tgz
-sftp> get mmi-drupal-site-2013-09-30.tgz
-$ tar zxf from_ucsd/mmi-drupal-site-2013-09-30.tgz
-$ du -sh *
-3.6G	from_ucsd
-3.6G	mmi
-
-$ df -h
-Filesystem            Size  Used Avail Use% Mounted on
-/dev/mapper/vg_internal-lv_root
-                      142G  9.5G  125G   8% /
-tmpfs                 2.9G     0  2.9G   0% /dev/shm
-/dev/sda1             485M   63M  397M  14% /boot
-```
-
-Fix file ownership/permissions:
-
-The following according to http://drupal.org/node/244924, except that we are not allowing file uploads through the site:
-```
-$ cd /var/lib/marinemetadata/mmi/
-$ sudo chgrp -R apache .
-$ sudo find . -type d -exec chmod u=rwx,g=rx,o= {} \;
-$ sudo find . -type f -exec chmod u=rw,g=r,o= {} \;
-```
-
-Adjust settings
-```
-$ vi sites/default/settings.php   # to adjust $db_url = 'mysql://uuuu:pppp@localhost/drupal_mmi';
-```
-
-## Database
-
-on previous host:
+### Database:
 ```
 $ mysqldump -u root -p drupal_mmi > drupal_mmi.dump-2013-09-30.sql
 Enter password:
@@ -200,30 +161,71 @@ $ mysqldump -u root -p drupal_mmi > drupal_mmi.dump-2013-09-30.sql
 $ l -h drupal_mmi.dump-2013-09-30.sql
 -rw-r--r-- 1 carueda 1068 24G Sep 30 20:03 drupal_mmi.dump-2013-09-30.sql
 $ gzip drupal_mmi.dump-2013-09-30.sql
-$ sftp crueda@poseidon.tamucc.edu
+$ sftp uuuu@poseidon.tamucc.edu
 sftp> put drupal_mmi.dump-2013-09-30.sql.gz
 sftp> ls -l
 -rw-r--r--    1 1053     1018     415893754 Oct  1 03:25 drupal_mmi.dump-2013-09-30.sql.gz
 -rw-r--r--    1 1053     1018     3442997329 Oct  1 03:23 mmi-drupal-site-2013-09-30.tgz
 ```
 
-On new host:
+
+## Drupal contents and database on new host
+
+### Transfer files from sftp space:
+```
+$ cd /var/lib/marinemetadata/
+$ mkdir from_ucsd
+$ cd from_ucsd 
+$ sftp uuuu@poseidon.tamucc.edu
+sftp> ls -l
+-rw-r--r--    1 uuuu   MMI-sftp-users 415893754 Oct  1 03:25 drupal_mmi.dump-2013-09-30.sql.gz
+-rw-r--r--    1 uuuu   MMI-sftp-users 3442997329 Oct  1 03:23 mmi-drupal-site-2013-09-30.tgz
+sftp> get mmi-drupal-site-2013-09-30.tgz
+sftp> get drupal_mmi.dump-2013-09-30.sql.gz
+
+$ ls -lrt
+total 3772152
+-rw-r--r-- 1 wwwww wwwww 3442997329 Oct 19 14:04 mmi-drupal-site-2013-09-30.tgz
+-rw-r--r-- 1 wwwww wwwww  415893754 Oct 19 14:05 drupal_mmi.dump-2013-09-30.sql.gz
+```
+
+### Drupal site contents:
+```shell
+$ cd /var/lib/marinemetadata/
+$ tar zxf from_ucsd/mmi-drupal-site-2013-09-30.tgz
+$ du -sh *
+3.6G	from_ucsd
+3.6G	mmi
+
+$ df -h
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/vg_internal-lv_root
+                      138G  9.7G  121G   8% /
+/dev/sda1              99M   20M   75M  21% /boot
+tmpfs                 3.0G     0  3.0G   0% /dev/shm
+```
+
+Fix file ownership/permissions:
+
+The following according to http://drupal.org/node/244924, except that we are not allowing file uploads through the site:
+```
+$ cd /var/lib/marinemetadata/mmi/
+$ sudo chgrp -R apache .
+$ sudo find . -type d -exec chmod u=rwx,g=rx,o= {} \;
+$ sudo find . -type f -exec chmod u=rw,g=r,o= {} \;
+```
+
+Adjust settings
+```
+$ vi sites/default/settings.php   # to adjust $db_url = 'mysql://uuuu:pppp@localhost/drupal_mmi';
+```
+
+### Database
+
 ```
 $ cd /var/lib/marinemetadata/from_ucsd/
-$ sftp crueda@poseidon.tamucc.edu
-sftp> get drupal_mmi.dump-2013-09-30.sql.gz
-sftp> ls -l
--rw-r--r--    1 crueda   MMI-sftp-users 415893754 Oct  1 03:25 drupal_mmi.dump-2013-09-30.sql.gz
--rw-r--r--    1 crueda   MMI-sftp-users 3442997329 Oct  1 03:23 mmi-drupal-site-2013-09-30.tgz
 $ gunzip drupal_mmi.dump-2013-09-30.sql.gz
 
-$ mysqlshow -u root -p
-+--------------------+
-|     Databases      |
-+--------------------+
-| information_schema |
-| mysql              |
-+--------------------+
 $ mysql -u root -p
 mysql> create database drupal_mmi;
 Query OK, 1 row affected (0.01 sec)
