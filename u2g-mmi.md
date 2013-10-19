@@ -231,33 +231,33 @@ mysql> create database drupal_mmi;
 Query OK, 1 row affected (0.01 sec)
 
 $ mysql -u root -p drupal_mmi < drupal_mmi.dump-2013-09-30.sql
-# took 2-3hrs
 
-mysql> SELECT table_schema "DB Name",
-    -> Round(Sum(data_length + index_length) / 1024 / 1024, 1) "DB Size in MB"
-    -> FROM   information_schema.tables
-    -> GROUP  BY table_schema;
+mysql> SELECT table_schema "DB Name", Round(Sum(data_length + index_length) / 1024 / 1024, 1) "DB Size in MB" FROM   information_schema.tables GROUP  BY table_schema;
 +--------------------+---------------+
 | DB Name            | DB Size in MB |
 +--------------------+---------------+
-| drupal_mmi         |       22016.8 |
+| drupal_mmi         |       22016.7 |
 | information_schema |           0.0 |
-| mysql              |           0.6 |
+| mysql              |           0.5 |
 +--------------------+---------------+
-3 rows in set, 1 warning (0.51 sec)
+3 rows in set, 1 warning (0.31 sec)
 ```
 
 ## `httpd.conf`
 
-Set httpd configuration to dispatch the drupal site at `/var/lib/marinemetadata/mmi`
-(see `httpd.conf` there for details.)
+```shell
+$ cd /etc/httpd/conf
+$ sudo cp -p httpd.conf httpd.conf_original
+$ sudo vi httpd.conf # settings to dispatch the drupal site at /var/lib/marinemetadata/mmi
+```
 
 ## Initial tests
-
+- http://marinemetadata.tamucc.edu/  OK
+- https://marinemetadata.tamucc.edu/  OK (except for certificate warning)
 
 # TODO
 
-- Set cronjob to run drupal's cron.php once the final site/db transfer is complete:
+- Set cronjob to run drupal's `cron.php` once the final site/db transfer is complete:
 ```
 10,25,40,55 * * * * curl -kO https://marinemetadata.org/cron.php >/dev/null 2>/dev/null
 ```
@@ -269,7 +269,8 @@ Set httpd configuration to dispatch the drupal site at `/var/lib/marinemetadata/
 # Log
 
 2013-10-19
-- redoing things on reinstalled server.
+- redid settings for drupal site and database on reinstalled server.
+- initial tests for drupal site now ok.
 
 2013-10-02
 - import drupal site and db
