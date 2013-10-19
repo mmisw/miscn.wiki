@@ -252,11 +252,17 @@ $ sudo vi httpd.conf # settings to dispatch the drupal site at /var/lib/marineme
 ```
 
 ## Initial tests
-- http://marinemetadata.tamucc.edu/  OK
-- https://marinemetadata.tamucc.edu/  OK (except for certificate warning)
+- http://marinemetadata.tamucc.edu/ 
+-- site displayed OK
+-- login/logout ok
+- https://marinemetadata.tamucc.edu/
+-- site displayed OK (except for certificate warning)
+-- login.logout issues: perhaps pending mappings with php? TBD
+
 
 # TODO
 
+- fix login/logout issues under https
 - Set cronjob to run drupal's `cron.php` once the final site/db transfer is complete:
 ```
 10,25,40,55 * * * * curl -kO https://marinemetadata.org/cron.php >/dev/null 2>/dev/null
@@ -269,8 +275,8 @@ $ sudo vi httpd.conf # settings to dispatch the drupal site at /var/lib/marineme
 # Log
 
 2013-10-19
-- redid settings for drupal site and database on reinstalled server.
-- initial tests for drupal site now ok.
+- re-did settings for drupal site and database on reinstalled server.
+- initial tests for drupal site now ok for http; some issues with https
 
 2013-10-02
 - import drupal site and db
