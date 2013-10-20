@@ -381,6 +381,22 @@ Access to the list archives (eg. http://marinemetadata.tamucc.edu/pipermail/ontd
 # chown apache private
 ```
 
+### mail tests
+
+#### from same local machine:
+```shell
+echo "From: carueda@gmail.com
+To: mailman@marinemetadata.tamucc.edu
+Subject: test from local
+message sent from the same machine as a test for delivery.
+" | /usr/sbin/sendmail -fcarueda@gmail.com mailman@marinemetadata.tamucc.edu
+```
+Successful: http://marinemetadata.tamucc.edu/pipermail/mailman/2013-October/000014.html
+
+#### from outside:
+Not working yet -- need appropriate ports open
+
+
 # TODO
 
 - complete mailman set-up 
