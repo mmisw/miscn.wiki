@@ -260,16 +260,46 @@ $ sudo vi httpd.conf # settings to dispatch the drupal site at /var/lib/marineme
   - login/logout issues: perhaps pending mappings with php? TBD
 - http://www.marinemetadata.tamucc.edu/ not resolved, but this should be fixed as part of the cutover for the actual name `marinemetadata.org`.
 
+## Mailman
+
+Refs: 
+- Set-up in previous host and migration
+- http://www.debian-administration.org/articles/567
+
+```shell
+$ sudo yum install mailman
+...
+Installed:
+  mailman.x86_64 3:2.1.9-6.el5_6.1
+
+$ cd /usr/lib/mailman/
+$ bin/version
+Using Mailman version: 2.1.9
+```
+
+### On previous host
+
+```shell
+$ cd /var/lib/mailman/
+$ sudo tar zcf  /var/lib/marinemetadata/to_tamucc/mailman-files-2013-10-19.tgz lists data archives
+
+$ cd /var/lib/marinemetadata/to_tamucc/
+$ sftp uuuu@poseidon.tamucc.edu
+sftp> put mailman-files-2013-10-19.tgz
+sftp> ls -l mailman-files-2013-10-19.tgz
+
+```
 
 # TODO
 
 - fix login/logout issues under https
-- Set cronjob to run drupal's `cron.php` once the final site/db transfer is complete:
+- Once the final site/db/lists transfer is complete:
+  - set cronjob to run drupal's `cron.php`
 ```
 10,25,40,55 * * * * curl -kO https://marinemetadata.org/cron.php >/dev/null 2>/dev/null
 ```
 
-- mailman and lists
+- complete mailman set-up and list migration
 
 
 
