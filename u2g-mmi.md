@@ -417,6 +417,7 @@ Not working yet -- need appropriate ports open
 2013-10-19
 - re-did settings for drupal site and database on reinstalled server.
 - initial tests for drupal site now ok for http; some issues with https
+- initial mailman setup and migration of lists
 
 2013-10-02
 - import drupal site and db
