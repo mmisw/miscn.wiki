@@ -364,10 +364,29 @@ Starting mailman:                                          [  OK  ]
 # /usr/sbin/apachectl graceful
 ```
 
+Reset site password:
+```shell
+# cd /usr/lib/mailman/bin/
+# ./mmsitepass
+New site password:
+Again to confirm password:
+Password changed.
+```
+
 Test: http://marinemetadata.tamucc.edu/mailman shows a "welcome" page with the mailing lists.
 
+Access to the list archives (eg. http://marinemetadata.tamucc.edu/pipermail/ontdev/) showed "forbidden" errors, which I fixed by:
+```shell
+# cd /var/lib/mailman/archives
+# chown apache private
+```
 
 # TODO
+
+- complete mailman set-up 
+ - list migration
+ - mail delivery
+
 
 - fix login/logout issues under https
 - Once the final site/db/lists transfer is complete:
@@ -375,9 +394,6 @@ Test: http://marinemetadata.tamucc.edu/mailman shows a "welcome" page with the m
 ```
 10,25,40,55 * * * * curl -kO https://marinemetadata.org/cron.php >/dev/null 2>/dev/null
 ```
-
-- complete mailman set-up and list migration
-
 
 
 # Log
