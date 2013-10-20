@@ -253,11 +253,12 @@ $ sudo vi httpd.conf # settings to dispatch the drupal site at /var/lib/marineme
 
 ## Initial tests
 - http://marinemetadata.tamucc.edu/ 
--- site displayed OK
--- login/logout ok
+  - site displayed OK
+  - login/logout ok
 - https://marinemetadata.tamucc.edu/
--- site displayed OK (except for certificate warning)
--- login.logout issues: perhaps pending mappings with php? TBD
+  - site displayed OK (except for certificate warning)
+  - login/logout issues: perhaps pending mappings with php? TBD
+- http://www.marinemetadata.tamucc.edu/ not resolved, but this should be fixed as part of the cutover for the actual name `marinemetadata.org`.
 
 
 # TODO
