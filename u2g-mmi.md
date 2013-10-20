@@ -275,6 +275,10 @@ Installed:
 $ cd /usr/lib/mailman/
 $ bin/version
 Using Mailman version: 2.1.9
+
+$ sudo /sbin/chkconfig --level 2345 mailman on
+$ sudo /sbin/chkconfig --list mailman
+mailman        	0:off	1:off	2:on	3:on	4:on	5:on	6:off
 ```
 
 ### On previous host
@@ -284,11 +288,84 @@ $ cd /var/lib/mailman/
 $ sudo tar zcf  /var/lib/marinemetadata/to_tamucc/mailman-files-2013-10-19.tgz lists data archives
 
 $ cd /var/lib/marinemetadata/to_tamucc/
+$ ls -l mailman-files-2013-10-19.tgz
+-rw-r--r-- 1 uuuu 1068 321939078 Oct 19 17:45 mailman-files-2013-10-19.tgz
 $ sftp uuuu@poseidon.tamucc.edu
 sftp> put mailman-files-2013-10-19.tgz
-sftp> ls -l mailman-files-2013-10-19.tgz
-
 ```
+
+### On new host
+
+```shell
+$ cd /var/lib/marinemetadata/from_ucsd
+$ sftp ... > get mailman-files-2013-10-19.tgz
+
+$ cd /var/lib/mailman/
+$ ls -lrt
+total 32
+drwxrwsr-x 2 root mailman 4096 Mar 30  2011 spam
+drwxrwsr-x 2 root mailman 4096 Mar 30  2011 lists
+drwxrwsr-x 2 root mailman 4096 Oct 19 19:24 data
+drwxrwsr-x 4 root mailman 4096 Oct 19 19:24 archives
+$ sudo tar zcf original_lists_data_archives.tgz lists data archives
+
+$ sudo tar zxf /var/lib/marinemetadata/from_ucsd/mailman-files-2013-10-19.tgz
+
+# cd /usr/lib/mailman/bin/
+# ./check_perms -f 
+Warning: Private archive directory is other-executable (o+x).
+         This could allow other users on your system to read private archives.
+         If you're on a shared multiuser system, you should consult the
+         installation manual on how to fix this.
+No problems found
+
+# chmod o-x /var/lib/mailman/archives/private
+
+# ./check_perms -f
+No problems found
+```
+
+Regenerate aliases and "fix" URLs:
+```shell
+# cd /usr/lib/mailman/bin/
+# ./genaliases > /tmp/mailman_genaliases_output
+# vi /etc/aliases  # to append the aliases captured in /tmp/mailman_genaliases_output
+
+# newaliases
+/etc/aliases: line 271: news... Warning: duplicate alias name news
+/etc/aliases: 556 aliases, longest 63 bytes, 30949 bytes total
+
+# vi /etc/aliases  # to comment out the 'news' entry from mailman
+
+# newaliases
+/etc/aliases: 546 aliases, longest 63 bytes, 30396 bytes total
+
+# for list in `ls /var/lib/mailman/archives/private/ | grep -v "\\.mbox"`; do \
+        echo $list; ./withlist -l -r fix_url $list -u marinemetadata.tamucc.edu; done
+```
+Note: using `marinemetadata.tamucc.edu` just for initial tests.
+
+### @marinemetadata.org regular email aliases
+To support the usual accounts @marinemetadata.org used in several mailing lists as administrators/moderators also the following lines were added to /etc/aliases:
+```
+techlead:       carueda@____
+graybeal:       jbgraybeal@____
+palexander:     paul@____
+```
+
+### `mailman.conf`
+
+```shell
+# vi /etc/httpd/conf.d/mailman.conf # to indicate: RedirectMatch ^/mailman[/]*$ http://marinemetadata.tamucc.edu/mailman/listinfo
+
+#  /etc/init.d/mailman start
+Starting mailman:                                          [  OK  ]
+
+# /usr/sbin/apachectl graceful
+```
+
+Test: http://marinemetadata.tamucc.edu/mailman shows a "welcome" page with the mailing lists.
+
 
 # TODO
 
