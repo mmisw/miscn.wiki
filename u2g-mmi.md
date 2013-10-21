@@ -394,10 +394,12 @@ message sent from the same machine as a test for delivery.
 Successful: http://marinemetadata.tamucc.edu/pipermail/mailman/2013-October/000014.html
 
 #### from outside:
-Now working yet (appropriate ports open by new host IT).
+Also working.
 
 
 # TODO
+
+- do adjustments in drupal site and mailman to reflect the actual final domain name `marinemetadata.org`
 
 - Once the final site/db/lists transfer is complete:
   - set cronjob to run drupal's `cron.php`
