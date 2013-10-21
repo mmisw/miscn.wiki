@@ -394,25 +394,23 @@ message sent from the same machine as a test for delivery.
 Successful: http://marinemetadata.tamucc.edu/pipermail/mailman/2013-October/000014.html
 
 #### from outside:
-Not working yet -- need appropriate ports open
+Now working yet (appropriate ports open by new host IT).
 
 
 # TODO
 
-- complete mailman set-up 
- - list migration
- - mail delivery
-
-
-- fix login/logout issues under https
 - Once the final site/db/lists transfer is complete:
   - set cronjob to run drupal's `cron.php`
 ```
 10,25,40,55 * * * * curl -kO https://marinemetadata.org/cron.php >/dev/null 2>/dev/null
 ```
+  - fix login/logout issues under https
 
 
 # Log
+
+2013-10-21
+- mail port open by IT; mail lists seem to be working in general
 
 2013-10-19
 - re-did settings for drupal site and database on reinstalled server.
