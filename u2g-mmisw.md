@@ -175,7 +175,7 @@ Downloaded `agraph-4.11-1.x86_64.rpm` from http://www.franz.com/agraph/downloads
     $ cd /opt/MMI-ORR/Downloads/
     $ wget "http://www.franz.com/ftp/pri/acl/ag/ag4.11/linuxamd64.64/SE/agraph-4.11-1.x86_64.rpm"
     $ ls -l agraph*
-    -rw-rw-r--. 1 cruedavelasquez cruedavelasquez 183921030 May 17 09:44 agraph-4.11-1.x86_64.rpm
+    -rw-rw-r--. 1 uuuuu uuuuu 183921030 May 17 09:44 agraph-4.11-1.x86_64.rpm
 
 According to http://www.franz.com/agraph/support/documentation/current/server-installation.html
 
@@ -246,7 +246,7 @@ First start:
 
 [AGWebView](http://franz.com/agraph/agwebview/index.lhtml) interface at http://mmisw.tamucc.edu:10035
 
-The `mmiorr` repository was already created because of previous runs of the Ont service (ie. web interface no need to create the repo).
+The `mmiorr` repository was already created because of previous runs of the Ont service (ie. web interface no needed to create the repo).
 
 ```shell
 $ sudo ls -lrth /opt/MMI-ORR/workspace/agraph/rootcatalog/mmiorr/
@@ -401,17 +401,17 @@ Then, continuing with the BioPortal instructions:
 $ cp build.properties.sample build.properties
 $ vi build.properties
 ```
-The properties updated in build.properties are (using 'root' as the username for the moment).
+The properties updated in build.properties are:
 
 ```properties
 bioportal.resource.path=/opt/MMI-ORR/workspace/bioportal/resources
 appserver.home=/opt/tomcat
 appserver.lib=${appserver.home}/lib     # note: original has .../common/lib
-bioportal.jdbc.username=root
+bioportal.jdbc.username=uu
 bioportal.jdbc.password=xxxx
-protege.jdbc.username=root
+protege.jdbc.username=uu
 protege.jdbc.password=xxxx
-lexgrid.db.user=root
+lexgrid.db.user=uu
 lexgrid.db.password=xxxx
 ```
 
@@ -429,24 +429,7 @@ $ ls -l /opt/tomcat/webapps/bioportal.war
 
 ### Bioportal deployment test
 
-Once the DB dumps from the previous hosting are imported, the following can be tested.
-
-Locally:
-```shell
-$ w3m -dump http://localhost:8080/bioportal/rest/users | head
-<?xml version="1.0" encoding="UTF-8"?>
-<success>
-  <accessedResource>/bioportal/rest/users</accessedResource>
-  <accessDate>2012-01-06 12:49:43.51 PST</accessDate>
-  <data>
-    <list>
-      <user>
-        <id>1000</id>
-        <username>user111</username>
-        <email>email111@email.com</email>
-```
-Remotely: http://mmisw.tamucc.edu/bioportal/rest/ontologies
-
+OK.
 
 ## Import database dumps and ontology files from previous hosting
 
@@ -473,7 +456,7 @@ $ tar zcf /opt/MMI-ORR/migration_to_tamu_cc/bioportal_resources_uploads-2013-09-
 
 ```shell
 $ cd /opt/MMI-ORR/migration_to_tamu_cc/
-$ sftp crueda@poseidon.tamucc.edu
+$ sftp uuu@poseidon.tamucc.edu
 sftp> put bioportal_resources_uploads-2013-09-06-11.30am.tgz
 sftp> put dbdumps-2013-09-06-11.30am.tgz
 ```
@@ -483,7 +466,7 @@ sftp> put dbdumps-2013-09-06-11.30am.tgz
 ```shell
 $ mkdir /opt/MMI-ORR/data_from_ucsd
 $ cd /opt/MMI-ORR/data_from_ucsd/
-$ sftp crueda@poseidon.tamucc.edu
+$ sftp uuu@poseidon.tamucc.edu
 sftp> get bioportal_resources_uploads-2013-09-06-11.30am.tgz
 sftp> get dbdumps-2013-09-06-11.30am.tgz
 
@@ -529,7 +512,7 @@ aquaportal.rest.url=http://localhost/bioportal/rest
 aquaportal.resource.directory = /opt/MMI-ORR/workspace/bioportal/resources
 aquaportal.voc2rdf.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/voc2rdf/
 aquaportal.jdbc.url=jdbc:mysql://localhost:3306/bioportal
-aquaportal.jdbc.username=root
+aquaportal.jdbc.username=uu
 aquaportal.jdbc.password=xxxx
  
 portal.service.url=http://mmisw.tamucc.edu/orr
@@ -618,7 +601,7 @@ Enabled workaround described at http://marinemetadata.org/mmiorrdeplmtech/log/lo
 
 Crontab:
 ```
-0-59/5 * * * *  /home/cruedavelasquez/bin/orr_heartbeat.sh
+0-59/5 * * * *  /home/uuuuu/bin/orr_heartbeat.sh
 ```
 
 `orr_heartbeat.sh`:
@@ -662,7 +645,7 @@ orrportal.pre.uploads.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/
 orrportal.voc2rdf.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/voc2rdf/
 orrportal.preview.dir = /opt/MMI-ORR/workspace/mmiregistry/previews/
 orrportal.resource.dir = /opt/MMI-ORR/workspace/mmiregistry/resources/
-mail.usr = mmi.mmiorr@gmail.com
+mail.usr = uuuu@gmail.com
 mail.pw = xxxx
 ga.uanumber = UA-16970585-1
 ```
