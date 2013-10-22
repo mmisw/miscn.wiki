@@ -22,7 +22,7 @@ Starting httpd:                                            [  OK  ]
 
 $ links http://localhost  #  OK
 ```
-External access to http://marinemetadata.tamucc.edu/ OK (default apache 2 test page).
+External access to http://marinemetadata.org/ OK (default apache 2 test page).
 
 
 ### MySQL
@@ -252,13 +252,12 @@ $ sudo vi httpd.conf # settings to dispatch the drupal site at /var/lib/marineme
 ```
 
 ## Initial tests
-- http://marinemetadata.tamucc.edu/ 
+- http://marinemetadata.org
   - site displayed OK
   - login/logout ok
-- https://marinemetadata.tamucc.edu/
+- https://marinemetadata.org
   - site displayed OK (except for certificate warning)
   - login/logout issues: perhaps pending mappings with php? TBD
-- http://www.marinemetadata.tamucc.edu/ not resolved, but this should be fixed as part of the cutover for the actual name `marinemetadata.org`.
 
 ## Mailman
 
@@ -341,9 +340,9 @@ Regenerate aliases and "fix" URLs:
 /etc/aliases: 546 aliases, longest 63 bytes, 30396 bytes total
 
 # for list in `ls /var/lib/mailman/archives/private/ | grep -v "\\.mbox"`; do \
-        echo $list; ./withlist -l -r fix_url $list -u marinemetadata.tamucc.edu; done
+        echo $list; ./withlist -l -r fix_url $list -u marinemetadata.org; done
 ```
-Note: using `marinemetadata.tamucc.edu` just for initial tests.
+Note: using `marinemetadata.org` even though cutover not in place yet.
 
 ### @marinemetadata.org regular email aliases
 To support the usual accounts @marinemetadata.org used in several mailing lists as administrators/moderators also the following lines were added to /etc/aliases:
@@ -356,7 +355,7 @@ palexander:     paul@____
 ### `mailman.conf`
 
 ```shell
-# vi /etc/httpd/conf.d/mailman.conf # to indicate: RedirectMatch ^/mailman[/]*$ http://marinemetadata.tamucc.edu/mailman/listinfo
+# vi /etc/httpd/conf.d/mailman.conf # to indicate: RedirectMatch ^/mailman[/]*$ http://marinemetadata.org/mailman/listinfo
 
 #  /etc/init.d/mailman start
 Starting mailman:                                          [  OK  ]
@@ -373,9 +372,9 @@ Again to confirm password:
 Password changed.
 ```
 
-Test: http://marinemetadata.tamucc.edu/mailman shows a "welcome" page with the mailing lists.
+Test: http://marinemetadata.org/mailman shows a "welcome" page with the mailing lists.
 
-Access to the list archives (eg. http://marinemetadata.tamucc.edu/pipermail/ontdev/) showed "forbidden" errors, which I fixed by:
+Access to the list archives (eg. http://marinemetadata.org/pipermail/ontdev/) showed "forbidden" errors, which I fixed by:
 ```shell
 # cd /var/lib/mailman/archives
 # chown apache private
@@ -386,20 +385,18 @@ Access to the list archives (eg. http://marinemetadata.tamucc.edu/pipermail/ontd
 #### from same local machine:
 ```shell
 echo "From: carueda@gmail.com
-To: mailman@marinemetadata.tamucc.edu
+To: mailman@marinemetadata.org
 Subject: test from local
 message sent from the same machine as a test for delivery.
-" | /usr/sbin/sendmail -fcarueda@gmail.com mailman@marinemetadata.tamucc.edu
+" | /usr/sbin/sendmail -fcarueda@gmail.com mailman@marinemetadata.org
 ```
-Successful: http://marinemetadata.tamucc.edu/pipermail/mailman/2013-October/000014.html
+Successful: http://marinemetadata.org/pipermail/mailman/2013-October/000014.html
 
 #### from outside:
 Also working.
 
 
 # TODO
-
-- do adjustments in drupal site and mailman to reflect the actual final domain name `marinemetadata.org`
 
 - Once the final site/db/lists transfer is complete:
   - set cronjob to run drupal's `cron.php`
@@ -412,7 +409,9 @@ Also working.
 # Log
 
 2013-10-21
-- mail port open by IT; mail lists seem to be working in general
+- mail port open by IT; mail lists seem to be working in general.
+- adjustments in drupal site and mailman to reflect the actual final domain name `marinemetadata.org`. Tests done via temporary adjustment to `/etc/hosts`.
+
 
 2013-10-19
 - re-did settings for drupal site and database on reinstalled server.
