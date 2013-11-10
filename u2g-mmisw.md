@@ -662,6 +662,9 @@ orr.log and catalina.out show that the installation went OK.
 
 # Log
 
+2013-11-10
+- `sudo setsebool -P httpd_enable_homedirs on`
+
 2013-11-08
 - Installed http://mmisw.org/smlmor/ - (http://code.google.com/p/oostethys/wiki/SmlMor)
 
