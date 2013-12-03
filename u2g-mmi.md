@@ -116,7 +116,7 @@ Thanks for using MySQL!
 ```
 $ sudo mkdir /var/lib/marinemetadata/
 $ cd /var/lib/marinemetadata/
-# sudo chown `whoami` .
+$ sudo chown `whoami` .
 $ df -h .
 Filesystem            Size  Used Avail Use% Mounted on
 /dev/mapper/vg_internal-lv_root
@@ -134,8 +134,7 @@ $ du -sh *
 4.3G	svnrepos
 
 $ mkdir to_tamucc
-$ cd to_tamucc
-$ tar zcf mmi-drupal-site-2013-09-30.tgz mmi
+$ nohup tar zcf to_tamucc/mmi-drupal-site-2013-12-03.tgz mmi &
 
 $ sftp uuuu@poseidon.tamucc.edu
 sftp> put mmi-drupal-site-2013-09-30.tgz
@@ -147,25 +146,31 @@ sftp> ls -l
 ```
 $ mysqldump -u root -p drupal_mmi > drupal_mmi.dump-2013-09-30.sql
 Enter password:
+```
+
+***
+**Note**: initially, this generated:
+```
 mysqldump: Got error: 1449: The user specified as a definer ('drupal_mmi'@'localhost') does not exist when using LOCK TABLES
--bash-3.2$ mysql -u root -p
+$ mysql -u root -p
 Enter password:
 Server version: 5.5.17 MySQL Community Server (GPL)
 mysql> create user 'drupal_mmi'@'localhost' identified by 'xxxxxx';
 Query OK, 0 rows affected (0.04 sec)
 mysql> GRANT ALL PRIVILEGES ON *.* TO 'drupal_mmi'@'localhost';
 Query OK, 0 rows affected (0.01 sec)
+```
+***
 
-$ mysqldump -u root -p drupal_mmi > drupal_mmi.dump-2013-09-30.sql
-# this took a lot of time and the dump seems to have gotten much bigger than before(?)
-$ l -h drupal_mmi.dump-2013-09-30.sql
+```
+$ nohup mysqldump -u root -p drupal_mmi > to_tamucc/drupal_mmi.dump-2013-12-03.sql
+$ cd to_tamucc/
+$ l -h drupal_mmi.dump-2013-12-03.sql
 -rw-r--r-- 1 carueda 1068 24G Sep 30 20:03 drupal_mmi.dump-2013-09-30.sql
-$ gzip drupal_mmi.dump-2013-09-30.sql
+$ gzip drupal_mmi.dump-2013-12-03.sql
 $ sftp uuuu@poseidon.tamucc.edu
-sftp> put drupal_mmi.dump-2013-09-30.sql.gz
+sftp> put drupal_mmi.dump-2013-12-03.sql.gz
 sftp> ls -l
--rw-r--r--    1 1053     1018     415893754 Oct  1 03:25 drupal_mmi.dump-2013-09-30.sql.gz
--rw-r--r--    1 1053     1018     3442997329 Oct  1 03:23 mmi-drupal-site-2013-09-30.tgz
 ```
 
 
@@ -284,20 +289,20 @@ mailman        	0:off	1:off	2:on	3:on	4:on	5:on	6:off
 
 ```shell
 $ cd /var/lib/mailman/
-$ sudo tar zcf  /var/lib/marinemetadata/to_tamucc/mailman-files-2013-10-19.tgz lists data archives
+$ sudo tar zcf  /var/lib/marinemetadata/to_tamucc/mailman-files-2013-12-03.tgz lists data archives
 
 $ cd /var/lib/marinemetadata/to_tamucc/
-$ ls -l mailman-files-2013-10-19.tgz
--rw-r--r-- 1 uuuu 1068 321939078 Oct 19 17:45 mailman-files-2013-10-19.tgz
+$ ls -l mailman-files-2013-12-03.tgz
+-rw-r--r-- 1 uuuu 1068 ??? ??? mailman-files-2013-12-03.tgz
 $ sftp uuuu@poseidon.tamucc.edu
-sftp> put mailman-files-2013-10-19.tgz
+sftp> put mailman-files-2013-12-03.tgz
 ```
 
 ### On new host
 
 ```shell
 $ cd /var/lib/marinemetadata/from_ucsd
-$ sftp ... > get mailman-files-2013-10-19.tgz
+$ sftp ... > get mailman-files-2013-12-03.tgz
 
 $ cd /var/lib/mailman/
 $ ls -lrt
@@ -308,7 +313,7 @@ drwxrwsr-x 2 root mailman 4096 Oct 19 19:24 data
 drwxrwsr-x 4 root mailman 4096 Oct 19 19:24 archives
 $ sudo tar zcf original_lists_data_archives.tgz lists data archives
 
-$ sudo tar zxf /var/lib/marinemetadata/from_ucsd/mailman-files-2013-10-19.tgz
+$ sudo tar zxf /var/lib/marinemetadata/from_ucsd/mailman-files-2013-12-03.tgz
 
 # cd /usr/lib/mailman/bin/
 # ./check_perms -f 
@@ -407,6 +412,9 @@ Also working.
 
 
 # Log
+
+2013-12-03
+- dump of files on previous host (drupal files, drupal db, mailman files)
 
 2013-10-21
 - mail port open by IT; mail lists seem to be working in general.
