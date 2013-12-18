@@ -417,6 +417,7 @@ Also working.
 - final file transfer and import (fresh drupal DB dump, and drupal/mailman files from Dec 3 -- no changes have happened since then so we should be good).
 - add "`AllowOverride All`" to `/etc/httpd/conf.d/ssl.conf` so clean-urls work with `https` access.
 - re-enable http->https redirection.
+- test of outside email to `techlead@__` get delivered: OK
 
 2013-12-03
 - dump of files on previous host (drupal files, drupal db, mailman files)
