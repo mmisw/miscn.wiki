@@ -413,6 +413,10 @@ Also working.
 
 # Log
 
+2013-12-18
+- DNS switch applied at around 1:30pm pacific (thanks Adam).
+- Added a line to site footer ("This site is hosted by the Harte Research Institute, Texas A&M University - Corpus Christi, Corpus Christi, TX, USA")
+
 2013-12-16/17
 - final file transfer and import (fresh drupal DB dump, and drupal/mailman files from Dec 3 -- no changes have happened since then so we should be good).
 - add "`AllowOverride All`" to `/etc/httpd/conf.d/ssl.conf` so clean-urls work with `https` access.
