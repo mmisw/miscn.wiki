@@ -401,17 +401,15 @@ Successful: http://marinemetadata.org/pipermail/mailman/2013-October/000014.html
 Also working.
 
 
-# TODO
-
-- Once the final site/db/lists transfer is complete:
-  - set cronjob to run drupal's `cron.php`
-```
-10,25,40,55 * * * * curl -kO https://marinemetadata.org/cron.php >/dev/null 2>/dev/null
-```
-  - fix login/logout issues under https
-
-
 # Log
+
+2013-12-19
+- on new host:
+  - enabled crontab for drupal's cron.php
+- on old server (while it gets shutdown):
+  - disabled crontab for drupal's cron.php
+  - disabled mailman (`/sbin/chkconfig --level 235 mailman off; /sbin/service mailman stop`)
+
 
 2013-12-18
 - DNS switch applied at around 1:30pm pacific (thanks Adam).
