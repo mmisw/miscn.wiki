@@ -405,11 +405,11 @@ Also working.
 
 2013-12-19
 - on new host:
-  - enabled crontab for drupal's cron.php
+  - enabled crontab for drupal's cron.php (with `@midnight`, so, not as frequently as before, given the site is not as active).
 - on old server (while it gets shutdown):
   - disabled crontab for drupal's cron.php
   - disabled mailman (`/sbin/chkconfig --level 235 mailman off; /sbin/service mailman stop`)
-- Noticed that admin changes in the lists using the web interface were not taking effect (btw, without any warning or error message). The behaviour is particularly related with the default HTTPS access. The fix (see [this](http://wiki.list.org/display/DOC/4.27+Securing+Mailman%27s+web+GUI+by+using+Secure+HTTP-SSL)):
+- Noticed that admin changes in the lists using the web interface were not taking effect (btw, without any warning or error message). The behavior is particularly related with the default HTTPS access. The fix (see [this](http://wiki.list.org/display/DOC/4.27+Securing+Mailman%27s+web+GUI+by+using+Secure+HTTP-SSL)):
   - edit `/etc/mailman/mm_cfg.py` to add `DEFAULT_URL_PATTERN = 'https://%s/mailman/'`
   - re-run the "fix_url" step described above.
 
