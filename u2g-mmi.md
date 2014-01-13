@@ -403,6 +403,9 @@ Also working.
 
 # Log
 
+2014-01-13
+- Pending transfer completed: SVN repository dump `from_mbari/svnrepos-mmiweb-2012-05-01-1220.dump --> from_ucsd/svnrepos-mmiweb-2012-05-01-1220.dump`. Note, it's the dump from the original host as we haven't used the repo since the migration from there.
+
 2013-12-19
 - on new host:
   - enabled crontab for drupal's cron.php (with `@midnight`, so, not as frequently as before, given the site is not as active).
