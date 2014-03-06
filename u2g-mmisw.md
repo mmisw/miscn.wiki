@@ -662,6 +662,9 @@ orr.log and catalina.out show that the installation went OK.
 
 # Log
 
+2014-03-05
+- Adjusted `ROOT/index.html` to link to local logo `ROOT/mmior.png` (instead of `http://mmisw.org/ont/-/img/mmior.png`) so that page is more self-contained (not depending on any of the Orr services).
+
 2013-11-10
 - `sudo setsebool -P httpd_enable_homedirs on`
 
@@ -679,7 +682,7 @@ orr.log and catalina.out show that the installation went OK.
 ```
 See http://wiki.apache.org/httpd/13PermissionDenied
 
-2013-09-06
+**2013-09-06**
 - Final transfer of DB and ontology files (~11:30am pacific)
 - Repopulated triple store
 - cutover in progress
