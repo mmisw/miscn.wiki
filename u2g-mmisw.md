@@ -662,6 +662,9 @@ orr.log and catalina.out show that the installation went OK.
 
 # Log
 
+2014-06-17
+- Rotate catalina.out, https://marinemetadata.org/mmiorrdeplmtech/log/log20130627
+
 2014-03-05
 - Adjusted `ROOT/index.html` to link to local logo `ROOT/mmior.png` (instead of `http://mmisw.org/ont/-/img/mmior.png`) so that page is more self-contained (not depending on any of the Orr services).
 
