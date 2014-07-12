@@ -662,6 +662,9 @@ orr.log and catalina.out show that the installation went OK.
 
 # Log
 
+2014-07-11
+- installed nodejs, npm, bower (for some experimentation with new prototypes, eg., [orrv](http://mmisw.org/experimental/orrv/))
+
 2014-06-17
 - Rotate catalina.out, https://marinemetadata.org/mmiorrdeplmtech/log/log20130627
 
