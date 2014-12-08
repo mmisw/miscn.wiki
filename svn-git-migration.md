@@ -12,6 +12,12 @@ Note: The idea per project is to do a complete migration, that is, to then conti
 | [org.mmisw.orrclient](https://code.google.com/p/mmisw/source/browse/#svn%2Ftrunk%2Forg.mmisw.orrclient) | https://github.com/mmisw/orrclient | √  | | 
 | [org.mmisw.orrportal](https://code.google.com/p/mmisw/source/browse/#svn%2Ftrunk%2Forg.mmisw.orrportal) | https://github.com/mmisw/orrportal | √  | | 
 | [org.mmisw.ont2dot](https://code.google.com/p/mmisw/source/browse/#svn%2Ftrunk%2Forg.mmisw.ont2dot) | https://github.com/mmisw/ont2dot | √  | | 
+| [org.mmisw.watchdog](https://code.google.com/p/mmisw/source/browse/#svn%2Ftrunk%2Forg.mmisw.watchdog) |  | No\* |  | | 
+| [misc](https://code.google.com/p/mmisw/source/browse/#svn%2Ftrunk%2Fmisc) |  | No\*\*   | | 
+
+(\*) New code already at github, including [cf2rdf](https://github.com/mmisw/cf2rdf), [udunits2rdf](https://github.com/mmisw/udunits2rdf).
+
+(\*\*) Unused.
 
 
 # Code migration
