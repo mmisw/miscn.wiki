@@ -683,7 +683,7 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.25-b02, mixed mode)
 ```
 - Similar "alternatives" enabling for `javac`.
 - Restarted tomcat
-- Unfortunately, according to catalina.out, bioportal is failing to start because of http://gis.stackexchange.com/a/108587. So, reverting to the previous java 7. 
+- Unfortunately, according to catalina.out, bioportal is failing to start because of this [bug in the old spring used](http://stackoverflow.com/questions/23813369/spring-java-error-namespace-element-annotation-config-on-jdk-1-5-and-high). So, reverting to the previous java 7 because trying to update that dependency on the old "1005" bioportal is simply not feasible at this time.
 
 2014-07-11
 - installed nodejs, npm, bower (for some experimentation with new prototypes, eg., [orrv](http://mmisw.org/experimental/orrv/))
