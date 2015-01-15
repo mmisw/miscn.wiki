@@ -662,6 +662,29 @@ orr.log and catalina.out show that the installation went OK.
 
 # Log
 
+2015-01-14
+- Installed and enabled Java8 (jdk-8u25-linux-x64.rpm downloaded from oracle) (see also this [ref](http://wiki.centos.org/HowTos/JavaRuntimeEnvironment) for the alternatives command) ... but had to revert (see below).
+```shell
+$ sudo rpm -Uvh jdk-8u25-linux-x64.rpm
+$ sudo alternatives --config java
+There are 5 programs which provide 'java'.
+...
+ + 5           /usr/java/jdk1.7.0_21/jre/bin/java
+
+$ sudo alternatives --install /usr/bin/java java /usr/java/jdk1.8.0_25/bin/java 6
+$ sudo alternatives --config java
+...
+Enter to keep the current selection[+], or type selection number: 6
+
+$ java -version
+java version "1.8.0_25"
+Java(TM) SE Runtime Environment (build 1.8.0_25-b17)
+Java HotSpot(TM) 64-Bit Server VM (build 25.25-b02, mixed mode)
+```
+- Similar "alternatives" enabling for `javac`.
+- Restarted tomcat
+- Unfortunately, according to catalina.out, bioportal is failing to start because of http://gis.stackexchange.com/a/108587. So, reverting to the previous java 7. 
+
 2014-07-11
 - installed nodejs, npm, bower (for some experimentation with new prototypes, eg., [orrv](http://mmisw.org/experimental/orrv/))
 
