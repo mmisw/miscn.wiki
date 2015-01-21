@@ -1,41 +1,15 @@
-This page reports progress on the migration of the ORR code from google to github.
+Migration of the MMI ORR code from Google Code to Github.
 
 Good reference: https://www.atlassian.com/git/tutorials/migrating-overview
 
-Note: The idea per project is to do a complete migration, that is, to then continue working on the new git repository exclusively once the migration is complete. 
+## authors
 
-# Status
+From a previous migration exercise (with a particular subproject, org.mmisw.ont) and with some attempt to use Github's importer (whose author mapping didn't seem to work well), I manually created an `authors.txt` file with the authors (or lack thereof) associated with the commits under https://mmisw.googlecode.com/svn/trunk:
 
-| google project | github repo  |  migrated |  build |
-| ---------------| -------------| ----------| -------|
-| [org.mmisw.ont](https://code.google.com/p/mmisw/source/browse/#svn%2Ftrunk%2Forg.mmisw.ont) | https://github.com/mmisw/ont | √  | | 
-| [org.mmisw.orrclient](https://code.google.com/p/mmisw/source/browse/#svn%2Ftrunk%2Forg.mmisw.orrclient) | https://github.com/mmisw/orrclient | √  | | 
-| [org.mmisw.orrportal](https://code.google.com/p/mmisw/source/browse/#svn%2Ftrunk%2Forg.mmisw.orrportal) | https://github.com/mmisw/orrportal | √  | | 
-| [org.mmisw.ont2dot](https://code.google.com/p/mmisw/source/browse/#svn%2Ftrunk%2Forg.mmisw.ont2dot) | https://github.com/mmisw/ont2dot | √  | | 
-| [org.mmisw.watchdog](https://code.google.com/p/mmisw/source/browse/#svn%2Ftrunk%2Forg.mmisw.watchdog) |  | No\* |  | | 
-| [misc](https://code.google.com/p/mmisw/source/browse/#svn%2Ftrunk%2Fmisc) |  | No\*\*   | | 
-
-(\*) New code already at github, including [cf2rdf](https://github.com/mmisw/cf2rdf), [udunits2rdf](https://github.com/mmisw/udunits2rdf).
-
-(\*\*) Unused.
-
-
-# Code migration
-
-Process described below with the `org.mmisw.ont` project, but similar for the others.
-
-## Preliminaries
-
-Created an `authors.txt` file from the SVN log report and then added the name and email of each author as appropriate for git. 
-
-On my local machine, under any of the SVN projects, for example under `org.mmisw.ont`, I can get the list of committing SVN authors as follows:
-```
-$ svn log --quiet | awk '/^r/ {print $3}' | sort -u
-carueda
-```
-Then the `authors.txt` simply looks like:
 ```
 carueda = Carlos Rueda <**@***>
+carueda@gmail.com = Carlos Rueda <**@***>
+(no author) = no_author <no_author@no_author>
 ```
 
 ## git svn clone
@@ -43,43 +17,31 @@ carueda = Carlos Rueda <**@***>
 ```
 $ mkdir GitSpace
 $ cd GitSpace
-$ git svn clone https://mmisw.googlecode.com/svn/trunk/org.mmisw.ont --authors-file=authors.txt --no-metadata
-Initialized empty Git repository in /Users/carueda/mmiworkspace/GitSpace/org.mmisw.ont/.git/
-	A	.classpath
-	A	.project
-	A	ChangeLog.txt
+$ git svn clone https://mmisw.googlecode.com/svn/trunk --authors-file=authors.txt --no-metadata
+Initialized empty Git repository in /home/cruedavelasquez/GitSpace/trunk/.git/
+r1 = a47815f1655863bf56826c71866548796acd9807 (refs/remotes/git-svn)
+	A	ont/ChangeLog.txt
 ...
-r1461 = d532bff16b46609d37a87ae4cd337ff0d0346723 (refs/remotes/git-svn)
+r1461 = 37277fc04c32eb3a3d1562fc1ad5ba3224fab16d (refs/remotes/git-svn)
 Checked out HEAD:
-  https://mmisw.googlecode.com/svn/trunk/org.mmisw.ont r1461
-creating empty directory: bin
-creating empty directory: build
+  https://mmisw.googlecode.com/svn/trunk r1461
+creating empty directory: org.mmisw.ont/bin
+creating empty directory: org.mmisw.ont/build
+creating empty directory: org.mmisw.orrclient/bin
 
-$ cd org.mmisw.ont
-$ git log -3
-commit d532bff16b46609d37a87ae4cd337ff0d0346723
-Author: Carlos Rueda <carueda@gmail.com>
-Date:   Thu Nov 27 19:36:56 2014 +0000
-
-    2.1.3: fix #333 "URL for simple list by authority doesn't work for CUAHSI"
-
-commit 43392f859fad6e37a27e7d8c78d0d39cc8aec1f0
-Author: Carlos Rueda <carueda@gmail.com>
-Date:   Thu Nov 27 19:22:42 2014 +0000
-
-    fix #333 "URL for simple list by authority doesn't work for CUAHSI"
-
-commit 61600b9c9e7ec763f33edf72c54c9d4036290a1b
-Author: Carlos Rueda <carueda@gmail.com>
-Date:   Fri Nov 7 19:03:42 2014 +0000
-
-    minor update to ChangeLog
+$ mv trunk mmiorr
+$ cd mmiorr/
 ```
 
 ## Github repo
 
-Logged in as user `mmisw`, created repository https://github.com/mmisw/ont and then pushed the local repo to it:
+Logged in as user `mmisw`, created repository https://github.com/mmisw/mmiorr and then pushed the local repo to it:
 ```
-$ git remote add origin https://github.com/mmisw/ont.git
+$ git remote add origin https://github.com/mmisw/mmiorr.git
 $ git push -u origin --all
 ```
+
+Voila: https://github.com/mmisw/mmiorr
+
+
+
