@@ -1,5 +1,22 @@
 # Log
 
+2015-01-21
+- Toward redoing the svn-2-git migration, but this time for the whole "mmisw" project at google code, I installed git 2.2.2 (from sources as there was no a direct yum installation of a recent version):
+```
+$ sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel
+$ wget https://www.kernel.org/pub/software/scm/git/git-2.2.2.tar.gz
+$ tar zxf git-2.2.2.tar.gz
+$ cd git-2.2.2/
+$ make configure      # make prefix=/usr/local didn't work as expected
+# ./configure --prefix=/usr/local   
+$ make
+$ sudo make install
+$ /usr/local/bin/git --version
+git version 2.2.2
+$ sudo yum install subversion-perl  # because of a "Can't locate SVN/Core.pm" when trying a git clone ...
+```
+
+
 2015-01-14
 - Installed and enabled Java8 (jdk-8u25-linux-x64.rpm downloaded from oracle) (see also this [ref](http://wiki.centos.org/HowTos/JavaRuntimeEnvironment) for the alternatives command) ... but had to revert (see below).
 ```shell
