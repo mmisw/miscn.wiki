@@ -2,7 +2,7 @@
 
 2015-01-21
 
-- Noted that catalina.out was 2.1Gb -- rotate logs not working? Then ran: `$ sudo /usr/sbin/logrotate/etc/logrotate.conf`
+- Noted that catalina.out was 2.1Gb -- rotate logs not working? Then ran: `$ sudo /usr/sbin/logrotate /etc/logrotate.conf`
 
 - Toward redoing the svn-2-git migration, but this time for the whole "mmisw" project at google code, I installed git 2.2.2 (from sources as there was no a direct yum installation of a recent version):
 ```
