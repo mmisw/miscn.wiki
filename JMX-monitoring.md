@@ -5,7 +5,7 @@ Basically just following this good [reference](https://www.liferay.com/web/thiag
 - Download [tomcat-catalina-jmx-remote-7.0.40.jar](http://search.maven.org/remotecontent?filepath=org/apache/tomcat/tomcat-catalina-jmx-remote/7.0.40/tomcat-catalina-jmx-remote-7.0.40.jar) (7.0.40 is the current Tomcat version on target server).
 
 On server:
-- Put that jar under $tomcat/lib/
+- put that jar under $tomcat/lib/
 - edit $tomcat/conf/server.xml to add under `<Server>`:
 ```xml
 <Listener className="org.apache.catalina.mbeans.JmxRemoteLifecycleListener" 
@@ -34,3 +34,10 @@ ssh -vN -L10001:localhost:10001 -L10002:localhost:10002  username@targetserver.o
 - select this entry under the "Local" section in the tree
 
 That's it!
+
+### Load testing
+
+- use [Gatling](http://gatling.io/)
+- basically, follow the [quick start](http://gatling.io/docs/2.1.3/quickstart.html)
+- then, set up the JMX monitoring above, and record a user session with the application
+- this is the plan (not yet done)
