@@ -1,11 +1,14 @@
-From https://github.com/28msec/cellstore/blob/master/readme.md#git-commit-messages
+From https://github.com/atom/atom/blob/master/CONTRIBUTING.md#git-commit-messages
 
-* Consider starting the commit message with an applicable emoji:
-    * :new: `:new:` when writing a new feature 
-    * :lipstick: `:lipstick:` when improving the format/structure of the code
+
+> * Consider starting the commit message with an applicable emoji:
+    * :art: `:art:` when improving the format/structure of the code
     * :racehorse: `:racehorse:` when improving performance
     * :non-potable_water: `:non-potable_water:` when plugging memory leaks
-    * :books: `:books:` when writing docs / documentation
+    * :memo: `:memo:` when writing docs
+    * :penguin: `:penguin:` when fixing something on Linux
+    * :apple: `:apple:` when fixing something on Mac OS
+    * :checkered_flag: `:checkered_flag:` when fixing something on Windows
     * :bug: `:bug:` when fixing a bug
     * :fire: `:fire:` when removing code or files
     * :green_heart: `:green_heart:` when fixing the CI build
@@ -13,4 +16,4 @@ From https://github.com/28msec/cellstore/blob/master/readme.md#git-commit-messag
     * :lock: `:lock:` when dealing with security
     * :arrow_up: `:arrow_up:` when upgrading dependencies
     * :arrow_down: `:arrow_down:` when downgrading dependencies
-    * :link: `:link:` when merging
+    * :shirt: `:shirt:` when removing linter warnings
